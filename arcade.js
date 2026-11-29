@@ -1,5 +1,6 @@
 'use strict';
 const games = [
+ ['terra-cognita','Terra Cognita: World Mastery','solo','Interactive world atlas','Explore the globe, practice five languages and play historical and geographical challenges.'],
  ['goldwing','Goldwing: Pollen Run','solo','Touch flight arcade','Pollinate wildflowers, free workers from silk and found three spring colonies.'],
  ['penny-pusher','Penny Pusher Wars','native','Online duel','Time the drop and shove the shared pile over the edge.'],
  ['boso86',"BŌSŌ ’86",'share','Motorcycle brawler','Ride through neon streets in Kamikaze Run.'],
