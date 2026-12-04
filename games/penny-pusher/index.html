@@ -1,3 +1,12 @@
-<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0b1419"><meta name="description" content="Small change. Big rivalries. A real-physics coin pusher from Jalapeño Seed Productions."><title>Penny Pusher Wars</title>  <script type="module" crossorigin src="./assets/index-Dcc6XZYj.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CGkrS8g5.css">
-</head><body><div id="app"></div></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#24140e"><title>Penny Pusher Wars | Jalapeño Seed Arcade</title>  <script type="module" crossorigin src="./assets/arcade-DUsitu-p.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/audio-j-Bl_9lI.js">
+  <link rel="stylesheet" crossorigin href="./assets/arcade-Cg1BsgcD.css">
+</head>
+<body><main id="arcade">
+<section id="lobby" aria-label="Jalapeño Seed Arcade"><div class="lobbybar"><b>JALAPEÑO SEED</b><span>AMUSEMENTS</span></div><div class="covercopy"><small>THE QUARTER ARCADE</small><h1>Penny<br><i>Pusher</i><span>Wars</span></h1><p id="featured">Seven daily cabinets</p><div class="actions"><button id="play" disabled>Play cabinet <span>▶</span></button><button id="choose">Choose cabinet</button></div><p class="glasshint">Tap to drop. Hold to feed. Drag across the glass for another lane.</p><a id="classic" href="./classic.html">Classic duels <span>↗</span></a></div></section>
+<section id="cab" hidden aria-label="Penny Pusher cabinet"><section class="machine" aria-label="Coin pusher glass. Tap to drop, hold to feed, or use the arrow keys and Space." id="field" tabindex="0"><i class="speaker left" aria-hidden="true"></i><i class="speaker right" aria-hidden="true"></i><div class="loading" id="loading">Opening cabinet…</div></section>
+<button id="menu" aria-label="Open payout tray and pause">Open tray</button></section>
+<dialog id="tray"><div class="dialoghead"><small id="weekday"></small><button id="closetray" aria-label="Resume play">×</button></div><h2 id="board"></h2><p class="receipt-label">PAYOUT TRAY</p><strong id="score">0</strong><dl class="tallies"><div><dt>Quarters fed</dt><dd id="used">0</dd></div><div><dt>Pieces collected</dt><dd id="collected">0</dd></div><div><dt>Quarters in roll</dt><dd id="bank">40</dd></div></dl><div class="meter"><span id="objective"></span><i><b id="progress"></b></i></div><div class="switches"><button id="sound">Sound</button><button id="music">Music</button><button id="zoom">View · Close-up</button></div><div class="actions"><button id="backglass">Keep playing</button><button id="leave">Back to arcade</button></div></dialog>
+<dialog id="picker"><div class="dialoghead"><div><small>JALAPEÑO SEED ARCADE</small><h2>Choose a cabinet</h2></div><button id="close" aria-label="Close cabinets">×</button></div><div id="boards"></div><div class="dialogfoot"><span id="best"></span></div></dialog>
+</main></body></html>

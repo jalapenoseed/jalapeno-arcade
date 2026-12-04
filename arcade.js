@@ -2,7 +2,7 @@
 const games = [
  ['terra-cognita','Terra Cognita: World Mastery','solo','Passport adventure','Tap a country, play three clues and earn its passport stamp. Explore 264 places and learn travel phrases in eight languages.'],
  ['goldwing','Goldwing: Pollen Run','solo','Touch flight arcade','Pollinate wildflowers, free workers from silk and found three spring colonies.'],
- ['penny-pusher','Penny Pusher Wars','native','Online duel','Time the drop and shove the shared pile over the edge.'],
+ ['penny-pusher','Penny Pusher Wars','solo','Seven daily cabinets','Feed quarters through steel pegs, push prizes into the tray, or open Classic duels.'],
  ['boso86',"BŌSŌ ’86",'share','Motorcycle brawler','Ride through neon streets in Kamikaze Run.'],
  ['drifters-quest','Drifter’s Quest 2.5D','native','Shared-world RPG','Create a drifter, explore the world and meet other players.'],
  ['backfire','Backfire','share','Wildfire action','Face a moving fire front from behind the fire crew.'],
@@ -20,7 +20,7 @@ function catalog(filter){
   if(filter!=='all' && filter!==mode)continue;
   const card=document.createElement('a');
   card.className='card';card.href=mode==='solo'?'games/'+id+'/':'#'+id;
-  card.innerHTML='<img alt="" src="covers/'+id+'.jpg"><div class="details"><small class="mode">'+genre+'</small><h2>'+title+'</h2><p>'+desc+'</p></div>';
+  card.innerHTML='<img alt="" src="'+(id==='penny-pusher'?'games/penny-pusher/machine/arcade-cover.webp':'covers/'+id+'.jpg')+'"><div class="details"><small class="mode">'+genre+'</small><h2>'+title+'</h2><p>'+desc+'</p></div>';
   $('rack').append(card);
  }
 }
@@ -33,7 +33,7 @@ if(!game){catalog('all')}else{
  $('full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await $('player').requestFullscreen()}catch{status('Fullscreen is unavailable in this browser.')}};
  const guest=game[2]==='share' && !!room;
  if(!guest){
-  const frame=document.createElement('iframe');frame.id='game';frame.title=game[1];frame.allow='autoplay; fullscreen; gamepad; clipboard-write';frame.src=slug==='penny-pusher'?'https://jalapenoseed-penny-pusher-wars.fly.dev/':'games/'+slug+'/';frame.onload=()=>frame.focus();$('stage').append(frame);
+  const frame=document.createElement('iframe');frame.id='game';frame.title=game[1];frame.allow='autoplay; fullscreen; gamepad; clipboard-write';frame.src='games/'+slug+'/';frame.onload=()=>frame.focus();$('stage').append(frame);
  }
  if(game[2]==='share'){
   const script=document.createElement('script');script.src='vendor/peerjs.min.js';
