@@ -1,6 +1,6 @@
 # Jalapeño Seed Arcade
 
-Eight browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
+Nine browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
 
 **[Enter the arcade](https://jalapenoseed.github.io/jalapeno-arcade/)**
 
@@ -8,6 +8,7 @@ Eight browser games from Jalapeño Seed Productions. Pick a cabinet to play solo
 
 | Play | What you do | Mode |
 |---|---|---|
+| [Blackbull Roping Club](https://jalapenoseed.github.io/jalapeno-arcade/games/blackbull/) | Rope a practice dummy, review a throw in slow motion, or ride a timed breakaway. | Solo |
 | [BŌSŌ ’86](https://jalapenoseed.github.io/jalapeno-arcade/#boso86) | Drift and brawl on stacked-sprite motorcycles. | Shared cabinet |
 | [Terra Cognita](https://jalapenoseed.github.io/jalapeno-arcade/games/terra-cognita/) | Fly into a country and earn a passport stamp. | Solo |
 | [Drifter’s Quest 2.5D](https://jalapenoseed.github.io/jalapeno-arcade/#drifters-quest) | Build a character and explore a shared fantasy world. | Online RPG |

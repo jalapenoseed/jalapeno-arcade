@@ -1,5 +1,6 @@
 'use strict';
 const games = [
+ ['blackbull','Blackbull Roping Club','solo','First-person roping','Swing a loop over Grandpa’s black plastic dummy, review your throw in slow motion, then ride out for a timed breakaway.'],
  ['terra-cognita','Terra Cognita: World Mastery','solo','Passport adventure','Tap a country, play three clues and earn its passport stamp. Explore 264 places and learn travel phrases in eight languages.'],
  ['goldwing','Goldwing: Pollen Run','solo','Touch flight arcade','Pollinate wildflowers, free workers from silk and found three spring colonies.'],
  ['penny-pusher','Penny Pusher Wars','solo','Seven daily cabinets','Feed quarters through steel pegs, push prizes into the tray, or open Classic duels.'],
