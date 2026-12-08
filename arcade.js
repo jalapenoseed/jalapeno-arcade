@@ -1,7 +1,7 @@
 'use strict';
 const games = [
  ['murchison-hill','Murchison Hill','solo','Neighborhood downhill','Pile onto a cardboard sled with friends, bike or hang glide over Northwest Hills, or throw paper airplanes from the crest.'],
- ['blackbull','Blackbull Roping Club','solo','First-person roping','Swing a loop over Grandpa’s black plastic dummy, review your throw in slow motion, then ride out for a timed breakaway.'],
+ ['blackbull','Blackbull Roping Club','solo','First-person roping','Ride out, rope the calf, dismount and tie for the fastest time. Warm up on Grandpa’s dummy or enter the breakaway.'],
  ['terra-cognita','Terra Cognita: World Mastery','solo','Passport adventure','Tap a country, play three clues and earn its passport stamp. Explore 264 places and learn travel phrases in eight languages.'],
  ['goldwing','Goldwing: Pollen Run','solo','Touch flight arcade','Pollinate wildflowers, free workers from silk and found three spring colonies.'],
  ['penny-pusher','Penny Pusher Wars','solo','Seven daily cabinets','Feed quarters through steel pegs, push prizes into the tray, or open Classic duels.'],
