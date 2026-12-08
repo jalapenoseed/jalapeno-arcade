@@ -1,3 +1,4 @@
+import {createPickup} from './pickup.js';
 import {createFieldActivity} from './field-activity.js';
 import {fieldVisits} from './field-play.js';
 import {createPaperMeet} from './paper-meet.js';
@@ -25,7 +26,7 @@ let phase='load',mode='cardboard',run,rider,scene,camera,renderer,hill,terrain,l
 const keys={forward:false,left:false,right:false,brake:false,action:false},up=new T.Vector3(0,1,0);
 let holding=new Set(),friends,sendoff=0,excursion,crew,groupOption=false,groupOut=false,blocked,tracks,passengerPark=null;
 const tall=new URL(location.href).searchParams.get('hill')==='tall';
-let paperMeet,fieldActivity;
+let paperMeet,fieldActivity,pickup;
 let flags=true,book={},pace,level=0,verdict=null,stageKey='',hardscape,groundSound;
 const bookKey='murchison.crew-cards.1.'+(tall?'tall':'survey');
 try{flags=localStorage.getItem('murchison.flags')!=='off';book=readBook(localStorage,bookKey)}catch{}
@@ -65,11 +66,17 @@ $('restartTrial').onclick=()=>launch();
 
 const pref='murchison.splits.geo.2.'+(tall?'tall':'survey');try{marks=JSON.parse(localStorage.getItem(pref)||'{}')||{}}catch{}
 const formats=t=>Math.floor(t/60)+':'+(t%60).toFixed(1).padStart(4,'0');
-function clearInput(){holding.clear();for(let k in keys)keys[k]=false;document.querySelectorAll('.down').forEach(b=>b.classList.remove('down'))}
+function clearInput(){pickup?.clear();holding.clear();for(let k in keys)keys[k]=false;document.querySelectorAll('.down').forEach(b=>b.classList.remove('down'))}
 function bind(key,id,on){let tag=key+'/'+id;if(on)holding.add(tag);else holding.delete(tag);keys[key]=[...holding].some(x=>x.startsWith(key+'/'))}
 function setPhase(p){
+ if(p==='menu'||p==='paper')pickup?.leave(false);
  phase=p;let inRun=p==='play';$('stage').className=p;$('lobby').hidden=p!=='menu';$('hud').hidden=!inRun;$('roamTools').hidden=!inRun;$('touch').hidden=!inRun;$('playingHelp').hidden=!inRun;$('pause').hidden=!inRun;$('sheet').hidden=!['result','paused'].includes(p);
+ if(pickup?.active)fieldInterface(inRun);else $('fieldGame').hidden=true;
  if(!inRun){$('routeResult').hidden=true;clearInput();$('signal').textContent=''}if(windGain)windGain.gain.setTargetAtTime(sound&&inRun?.025:0,audio.currentTime,.1)
+}
+function fieldInterface(playing){
+ $('fieldGame').hidden=!playing;
+ for(const id of ['hud','roamTools','touch','playingHelp','overlook'])$(id).hidden=true;
 }
 function startPaper(){
  clearInput();sendoff=0;hideResult();setPhase('paper');$('flightUI').hidden=false;
@@ -162,6 +169,7 @@ function positionRider(dt,instant=false){
  let f=instant?1:1-Math.exp(-dt*5);camera.position.lerp(dest,f);camAim.lerp(aim,f);camera.lookAt(camAim);
 }
 function pick(k,keepLevel=false){
+ pickup?.leave(false);$('overlook').hidden=false;
  look.yaw=look.pitch=0;mode=k;hideResult();
  if(!keepLevel)level=flags?stageMax():-1;
  if(flags)level=clamp(level,0,stageMax());stageKey=keyFor(level);
@@ -200,7 +208,7 @@ $('switchRide').onclick=changeMovement;
 function summitMenu(){if(!run||run.summitDistance>5||run.alt>1)return;sendoff=0;setPhase('menu');pick(mode)}
 $('summitGear').onclick=summitMenu;
 function updateHUD(){
- const walk=run.walk;
+ const walk=run.walk;pickup?.proximity(walk);
  if(age-lastStreetCheck>.55){const p=run.coords(run.s,run.l);streetLabel=run.walk&&Math.hypot(p.x-drewsPoint[0],p.z-drewsPoint[1])<11?'Drew’s tree':streetAt(p.x,p.z);lastStreetCheck=age}
  $('time').textContent=run.split?'Finish '+formats(run.line?run.elapsed:run.split):run.timing?formats(run.elapsed):(streetLabel||'Explore');
  $('meter').style.width=clamp(run.s/run.length*100,0,100)+'%';
@@ -216,11 +224,11 @@ function updateHUD(){
 }
 
 function showStats(entries){$('stats').replaceChildren(...entries.map(([n,k])=>{let root=document.createElement('div');root.className='stat';let b=document.createElement('b'),s=document.createElement('span');b.textContent=n;s.textContent=k;root.append(b,s);return root}))}
-function pause(){if(phase==='paper'){paperMeet.pause();return}if(phase!=='play')return;$('restartTrial').hidden=!run.line;setPhase('paused');$('eyebrow').textContent=rides[mode].name;$('sheettitle').textContent='Taking a breather.';$('summary').textContent='Your run is paused.';showStats(run.split?[[formats(run.line?run.elapsed:run.split),'Field finish'],[run.hits+' / '+run.gates.length,'Gates']]:[]);$('change').hidden=false;$('change').textContent=run.summitDistance>5||run.alt>1?'Back to crest & gear':'Choose a ride';$('again').textContent='Resume'}
+function pause(){if(phase==='paper'){paperMeet.pause();return}if(phase!=='play')return;$('restartTrial').hidden=!run.line;setPhase('paused');$('eyebrow').textContent=rides[mode].name;$('sheettitle').textContent='Taking a breather.';$('summary').textContent='Your run is paused.';if(pickup?.active){$('eyebrow').textContent=fieldActivity.game.sport==='soccer'?'Pickup soccer':'Closest to the pin';$('summary').textContent='Your game is paused.';$('restartTrial').hidden=true}showStats(run.split?[[formats(run.line?run.elapsed:run.split),'Field finish'],[run.hits+' / '+run.gates.length,'Gates']]:[]);$('change').hidden=false;$('change').textContent=run.summitDistance>5||run.alt>1?'Back to crest & gear':'Choose a ride';$('again').textContent='Resume'}
 $('pause').onclick=pause;$('again').onclick=()=>{if(phase==='paused'){setPhase('play');last=performance.now()}else launch()};$('change').onclick=()=>{sendoff=0;setPhase('menu');pick(mode)};$('drop').onclick=launch;
 const controls={KeyW:'forward',ArrowUp:'forward',ShiftLeft:'action',ShiftRight:'action',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right',ArrowDown:'brake',KeyS:'brake',Space:'action'};
-addEventListener('keydown',e=>{if(e.code==='Escape'){if(!$('mapview').hidden){$('mapclose').click();return}if(phase==='play')pause();else if(phase==='paused')$('again').click();return}if(phase!=='play'||!$('mapview').hidden)return;if(e.code==='KeyE'&&!e.repeat){changeMovement();return}if(e.code==='KeyG'&&run.walk){summitMenu();return}let k=controls[e.code];if(k){e.preventDefault();bind(k,e.code,true)}});
-addEventListener('keyup',e=>{if(controls[e.code])bind(controls[e.code],e.code,false)});
+addEventListener('keydown',e=>{if(e.code==='Escape'){if(!$('mapview').hidden){$('mapclose').click();return}if(phase==='play')pause();else if(phase==='paused')$('again').click();return}if(phase!=='play'||!$('mapview').hidden)return;if(pickup?.key(e,true)){e.preventDefault();return}if(pickup?.active)return;if(e.code==='KeyE'&&!e.repeat){changeMovement();return}if(e.code==='KeyG'&&run.walk){summitMenu();return}let k=controls[e.code];if(k){e.preventDefault();bind(k,e.code,true)}});
+addEventListener('keyup',e=>{if(pickup?.active){pickup.key(e,false);return}if(controls[e.code])bind(controls[e.code],e.code,false)});
 for(let b of $('touch').querySelectorAll('button')){let k=b.dataset.bind;b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);bind(k,e.pointerId,true);b.classList.add('down')};b.onpointerup=b.onpointercancel=b.onlostpointercapture=e=>{bind(k,e.pointerId,false);b.classList.remove('down')}}
 addEventListener('blur',pause);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 function trail(dt){
@@ -233,6 +241,9 @@ function animate(now){
  requestAnimationFrame(animate);const elapsed=Math.max(0,(now-(last??now))/1000);let dt=Math.min(.16,elapsed);last=now;
  if(phase==='paper'){if(!document.hidden){paperMeet.tick(Math.min(.75,elapsed));if(!paperMeet.isPaused())fieldActivity.step(Math.min(.75,elapsed),camera.position);hill.step(dt,camera.position);drawFrame()}return}
  if(phase==='paused'||phase==='result'||!$('mapview').hidden)return;age+=dt;
+ if(pickup?.active){
+  fieldActivity.step(dt,camera.position);pickup.update(dt);hill.step(dt,camera.position);drawFrame();return;
+ }
  friends.step(age,phase==='play'&&run.s<6);
  if(phase==='play'&&sendoff>0){sendoff=Math.max(0,sendoff-dt);positionRider(dt);if(sendoff===0){badge('Drop in!');tone(600,.14)}}
  else if(phase==='play'){let left=dt;while(left>1e-7){let part=Math.min(1/90,left);run.step(part,keys,event);if(groupOut)crew.step(part,!run.walk);measureSkill(run,part);
@@ -274,12 +285,13 @@ async function start(){
  streetAt=setupNeighborhoodMap(data,texture.image,()=>run&&run.coords(run.s,run.l),regionTex.image);
  $('mapbtn').addEventListener('click',()=>{clearInput();$('hillProfile').disabled=phase!=='menu';$('slalom').disabled=phase!=='menu';if(sound)windGain.gain.setTargetAtTime(0,audio.currentTime,.08)});
  function visitOnFoot(x,z,dx,dz){
-  $('mapclose').click();clearInput();sendoff=0;setPhase('play');pick(mode,true);
+  if(!$('mapview').hidden)$('mapclose').click();pickup?.leave(false);clearInput();sendoff=0;setPhase('play');pick(mode,true);
   groupOut=false;run.line=null;run.showFlags=false;gateGroup.visible=false;run.timing=false;
   run.placeOnFoot(x,z,dx,dz);
   aerialView=false;$('overlook').textContent='Aerial view';$('overlook').setAttribute('aria-pressed','false');
   lastStreetCheck=-1;signalLeft=0;$('signal').textContent='';refreshControls();positionRider(0,true);updateHUD();drawFrame();
  };
+ $('walkCrest').disabled=false;$('walkCrest').onclick=()=>visitOnFoot(terrain.start.x,terrain.start.z,terrain.finish.x-terrain.start.x,terrain.finish.z-terrain.start.z);
  $('visitTree').onclick=()=>visitOnFoot(-61.5,98.9,drewsPoint[0]+61.5,drewsPoint[1]-98.9);
  for(const name of ['soccer','golf'])$('visit-'+name).onclick=()=>{
   const p=fieldVisits[name],target=name==='soccer'?fieldActivity.game.soccerBall:fieldActivity.game.golfFocus;
@@ -294,10 +306,21 @@ async function start(){
  const stamp=document.createElement('canvas');stamp.width=stamp.height=64;let c=stamp.getContext('2d'),grad=c.createRadialGradient(32,32,1,32,32,31);grad.addColorStop(0,'rgba(24,29,20,.95)');grad.addColorStop(1,'rgba(24,29,20,0)');c.fillStyle=grad;c.fillRect(0,0,64,64);shadow=new T.Mesh(new T.PlaneGeometry(2,2),new T.MeshBasicMaterial({map:new T.CanvasTexture(stamp),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));scene.add(shadow);
  dustGeo=new T.BufferGeometry();dustGeo.setAttribute('position',new T.BufferAttribute(new Float32Array(36*3),3));dust=new T.Points(dustGeo,new T.PointsMaterial({color:0xffe2ba,size:.10,transparent:true,opacity:.56,depthWrite:false}));dust.frustumCulled=false;scene.add(dust);
  fieldActivity=createFieldActivity(scene,hill.floor,!!renderer);fieldActivity.step(0,new T.Vector3(terrain.start.x,0,terrain.start.z));
+ pickup=createPickup({game:fieldActivity.game,camera,floor:hill.floor,tone,
+  walkPosition:()=>run.coords(run.s,run.l),
+  place:(x,z,dx,dz)=>run.placeOnFoot(x,z,dx,dz),
+  begin(){clearInput();hideResult();groupOut=false;run.showFlags=false;gateGroup.visible=false;
+   $('signal').textContent='';shadow.visible=rider.group.visible=dust.visible=false;
+   excursion.update({time:age});fieldInterface(true);
+   if(windGain)windGain.gain.setTargetAtTime(0,audio.currentTime,.08);
+  },
+  end(){clearInput();look.yaw=look.pitch=0;aerialView=false;$('overlook').textContent='Aerial view';$('overlook').setAttribute('aria-pressed','false');$('overlook').hidden=false;
+   setPhase('play');refreshControls();lastStreetCheck=-1;updateHUD();positionRider(0,true)}
+ });
  paperMeet=createPaperMeet({scene,camera,floor:hill.floor,roofAt:blocked.roofAt,data:terrain,useGL:!!renderer,tall,chime:tone,leave:leavePaper,
   airSound(speed){if(windGain&&sound){windGain.gain.setTargetAtTime(speed*.10,audio.currentTime,.16);windFilter.frequency.value=540+speed*950}}});
  $('paperEntry').disabled=false;$('paperEntry').onclick=startPaper;
- makeIcons();function resize(){renderer?.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(phase==='paper')paperMeet.resizing();else if(run)positionRider(0,true);if(phase==='result'||phase==='paused')drawFrame()}resize();addEventListener('resize',resize);
+ makeIcons();function resize(){renderer?.setSize(innerWidth,innerHeight,false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();if(phase==='paper')paperMeet.resizing();else if(pickup?.active)pickup.update(0);else if(run)positionRider(0,true);if(phase==='result'||phase==='paused')drawFrame()}resize();addEventListener('resize',resize);
  setPhase('menu');pick('cardboard');$('drop').disabled=false;$('drop').textContent='Drop in';if(new URL(location.href).searchParams.get('activity')==='paper')startPaper();requestAnimationFrame(animate)
 }
 start().catch(e=>{console.error(e);$('error').hidden=false;$('error').textContent='The hill could not load. Refresh to try again.'});

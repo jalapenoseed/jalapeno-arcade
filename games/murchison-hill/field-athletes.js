@@ -56,6 +56,7 @@ function athlete(actor,time,orb,limb,detail){
  const shoulders=golf?[.14,shoulderY,.053*chipAngle]:[0,shoulderY,lean];
  const top=keeper?(actor.team==='coral'?0xe3ad38:0x70ad7d):kit.top;
  const hip=[0,pelvisY,0];
+ if(actor.player&&!golf)orb([-.157,shoulderY-.084,lean],.058,.047,.061,0xffda62);
  orb(hip,.152,.115,.105,kit.shorts);
  limb(hip,chest,.134,.16,top,.80);
  orb(chest,golf?.128:.178,.19,golf?.166:.117,top);
