@@ -1,6 +1,6 @@
 # Jalapeño Seed Arcade
 
-Nine browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
+Ten browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
 
 **[Enter the arcade](https://jalapenoseed.github.io/jalapeno-arcade/)**
 
@@ -8,6 +8,7 @@ Nine browser games from Jalapeño Seed Productions. Pick a cabinet to play solo,
 
 | Play | What you do | Mode |
 |---|---|---|
+| [Murchison Hill](https://jalapenoseed.github.io/jalapeno-arcade/games/murchison-hill/) | Ride the hill with friends, walk back up, or compete in a paper-airplane meet. | Solo with CPU friends |
 | [Blackbull Roping Club](https://jalapenoseed.github.io/jalapeno-arcade/games/blackbull/) | Rope a practice dummy, review a throw in slow motion, or ride a timed breakaway. | Solo |
 | [BŌSŌ ’86](https://jalapenoseed.github.io/jalapeno-arcade/#boso86) | Drift and brawl on stacked-sprite motorcycles. | Shared cabinet |
 | [Terra Cognita](https://jalapenoseed.github.io/jalapeno-arcade/games/terra-cognita/) | Fly into a country and earn a passport stamp. | Solo |
