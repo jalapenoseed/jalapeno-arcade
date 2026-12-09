@@ -8,7 +8,7 @@ Fourteen browser games from Jalapeño Seed Productions. Pick a cabinet to play s
 
 | Play | What you do | Mode |
 |---|---|---|
-| [Fishing Frenzy: Wildwater](https://jalapenoseed.github.io/jalapeno-arcade/games/fishing-frenzy/) | Charge a cast, set the hook and play the fish across five fishing spots. | Solo |
+| [Fishing Frenzy Deluxe](https://jalapenoseed.github.io/jalapeno-arcade/games/fishing-frenzy/) | Pick a spot, hook a fish and work the reel while watching line tension. | Solo |
 | [Noir Palace Casino](https://jalapenoseed.github.io/jalapeno-arcade/games/noir-palace-casino/) | Take a seat at blackjack, poker or roulette, or visit the dice and slot machines. | Solo |
 | [Beamwright](https://jalapenoseed.github.io/jalapeno-arcade/games/beamwright/) | Turn mirrors and split beams through prisms to light every photocell. | Solo |
 | [Yolk Flip](https://jalapenoseed.github.io/jalapeno-arcade/games/yolk-flip/) | Land a clean egg flip in Flip School, then clock in for a four-skillet diner shift. | Solo |

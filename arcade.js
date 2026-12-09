@@ -1,6 +1,6 @@
 'use strict';
 const games = [
- ["fishing-frenzy", "Fishing Frenzy: Wildwater", "solo", "Freshwater fishing", "Charge a cast, set the hook and play the fish across five fishing spots."],
+ ["fishing-frenzy", "Fishing Frenzy Deluxe", "solo", "Freshwater fishing", "Pick a spot, hook a fish and work the reel while watching line tension."],
  ["noir-palace-casino", "Noir Palace Casino", "solo", "Play-money casino", "Take a seat at blackjack, poker or roulette, or visit the dice and slot machines."],
  ["beamwright", "Beamwright", "solo", "Optics puzzle", "Turn mirrors and split beams through prisms to light every photocell."],
  ["yolk-flip", "Yolk Flip", "solo", "Short-order cooking", "Land a clean egg flip in Flip School, then clock in for a four-skillet diner shift."],
