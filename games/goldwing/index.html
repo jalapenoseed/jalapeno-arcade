@@ -25,7 +25,7 @@
 @media(pointer:coarse) and (max-width:700px){.mission-card{max-width:56%;min-width:135px}.mission-step{font-size:9px}.mission-card #hint{font-size:12px}.scene-foot{gap:4px}.placard h1{max-width:40vw}}
 @media(max-height:490px){.mission-card{padding:4px 7px;max-width:48%}.mission-step{font-size:8px;margin:0}.mission-card #hint{font-size:11px}.route-line{margin-top:2px;height:2px}.card .choice-detail{font-size:12px;margin:5px 0;padding:3px 6px}}
 </style>
-</head>
+<script src="../../cabinet-records.js"></script></head>
 <body>
 <main id="cabinet" aria-label="Goldwing Pollen Run arcade game">
 <header class="topbar">
@@ -397,7 +397,7 @@ var Goldwing;
             }
             if (this.bag > 0 && Math.hypot((b.x - this.hive.x) * .9, b.z - this.hive.z, (b.h - this.hive.h) * .83) < 37) {
                 const amount = this.bag;
-                this.bank += amount;
+                this.bank += amount;globalThis.CabinetRecords?.score();
                 this.bag = 0;
                 this.visits++;
                 this.score += amount * 15;

@@ -5,3 +5,5 @@
 #reel-wheel span:after{content:'';position:absolute;left:75%;top:36%;width:22%;height:28%;border-radius:46%;background:linear-gradient(95deg,#2a2925,#705b41,#39352c);box-shadow:2px 2px 4px #1c2525}
 #landing{text-align:center;padding:24px;background:radial-gradient(ellipse at center,#476262,#172f34 75%)}#landing h2{font:italic bold 38px Georgia;margin:8px}#landing canvas{width:100%;height:auto}#weight{font:600 28px Georgia}#landing p{color:#e4d2b1}#landing button{background:#d9bd84;color:#203030}
 @media(max-height:450px){#reel-wheel{bottom:64px;width:84px;height:84px;right:18vw}#landing canvas{max-height:28dvh;object-fit:contain}}
+
+#headline.strain{color:#ffcc88;text-shadow:0 1px 4px #311e13}

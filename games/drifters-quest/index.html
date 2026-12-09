@@ -4,7 +4,7 @@
 <title>Drifter's Quest 2.5D</title>
 <style>html,body{margin:0;height:100%;background:#000;overflow:hidden;touch-action:none}
 canvas{display:block;width:100vw;height:100vh;image-rendering:pixelated;image-rendering:crisp-edges}</style>
-</head><body><canvas id="c"></canvas><script>// src/palette.ts
+<script src="../../cabinet-records.js"></script></head><body><canvas id="c"></canvas><script>// src/palette.ts
 var hex = (h) => {
   const v = parseInt(h.slice(1), 16);
   const r = v >> 16 & 255, g = v >> 8 & 255, b = v & 255;
@@ -3877,7 +3877,7 @@ class Battle {
     this.g.addScore(bonus);
     this.g.gold += gold;
     const lv = this.g.gainXp(xp);
-    const drops = this.g.onVictory(this.foes);
+    const drops = this.g.onVictory(this.foes);globalThis.CabinetRecords?.score();
     this.spoils = { xp, gold, bonus, lvlUp: lv, items: drops };
     if (lv.length) {
       this.g.sfx("levelup");
@@ -6245,6 +6245,7 @@ class Game {
   updateBoot() {
     if (this.input.anyGesture) {
       this.audio.init();
+      if (globalThis.CabinetRecords?.circuit) { this.state = "title"; this.stateT = 0; this.titleIdx = 0; this.audio.music("title"); return; }
       this.state = "ident";
       this.stateT = 0;
       this.sfx("ident");

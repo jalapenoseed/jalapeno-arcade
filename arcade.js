@@ -27,7 +27,7 @@ function catalog(filter){
  for(const [id,title,mode,genre,desc] of games){
   if(filter!=='all' && filter!==mode)continue;
   const card=document.createElement('a');
-  card.className='card';card.href=mode==='solo'?'games/'+id+'/':'#'+id;
+  card.dataset.game=id;card.className='card';card.href=mode==='solo'?'games/'+id+'/':'#'+id;
   card.innerHTML='<img alt="" src="'+(id==='penny-pusher'?'games/penny-pusher/machine/arcade-cover.webp':'covers/'+id+'.jpg')+'"><div class="details"><small class="mode">'+genre+'</small><h2>'+title+'</h2><p>'+desc+'</p></div>';
   $('rack').append(card);
  }

@@ -9,7 +9,7 @@
   body { display: flex; align-items: center; justify-content: center; }
   canvas { touch-action: none; user-select: none; -webkit-user-select: none; image-rendering: pixelated; image-rendering: crisp-edges; display: block; background: #07040d; outline: none; }
 </style>
-</head>
+<script src="../../cabinet-records.js"></script></head>
 <body>
 <canvas id="screen" tabindex="0"></canvas>
 <script>
@@ -1490,7 +1490,7 @@ class Game {
             audio_1.audio.goal();
         }
         this.bankFx = { a: total >= 10000 ? 'SICK!' : total >= 3000 ? 'LANDED!' : 'LANDED', b: `${(0, math_1.fmtInt)(total)}${wasOc ? ' x1.5' : ''}`, t: 1.4, col: total >= 10000 ? hud_2.A.hotpink : hud_2.A.acid };
-        audio_1.audio.bank(this.combo.mult);
+        audio_1.audio.bank(this.combo.mult);globalThis.CabinetRecords?.score();
         this.combo.clear();
     }
     fail(reason) {
@@ -3080,6 +3080,7 @@ function frame(now) {
         case 'boot':
             if (inp.anyPressed && st > 0.3) {
                 audio_1.audio.init();
+                if (globalThis.CabinetRecords?.circuit) { buildWorld(); startGame(); break; }
                 audio_1.audio.setMode('ident');
                 jal = (0, models_1.buildJalapeno)();
                 seed = (0, models_1.buildSeed)();

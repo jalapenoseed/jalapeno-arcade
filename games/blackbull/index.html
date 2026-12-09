@@ -127,7 +127,7 @@ html,body{overscroll-behavior:none}main{height:100%;height:100dvh;max-height:100
 }
 @media(max-height:495px) and (orientation:landscape){.menu .choices button{min-height:38px}.menu .desc{display:none}.hasDeck #tieLane{bottom:10px;width:min(380px,48%)}#tieResult{max-height:72dvh}.menu h1{font-size:48px}}
 
-</style></head><body><main id="app" class="menu"><canvas id="world" tabindex="-1" aria-label="First-person roping arena"></canvas><canvas id="ink"></canvas><div class="shade"></div>
+</style><script src="../../cabinet-records.js"></script></head><body><main id="app" class="menu"><canvas id="world" tabindex="-1" aria-label="First-person roping arena"></canvas><canvas id="ink"></canvas><div class="shade"></div>
 <div id="mast" class="brand label"><svg viewBox="0 0 64 46" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M3 5Q6 21 23 17L27 35Q32 44 37 35L41 17Q58 21 61 5M20 13Q32 19 44 13M27 26L30 28M37 26L34 28"/></svg><span>Blackbull<br>Roping Club</span></div>
 <div id="buttons"><button class="quiet" id="back" type="button">Gate menu</button><button class="quiet" id="openNotes" aria-haspopup="dialog" type="button">Field notes</button><button class="quiet" id="mute" type="button" aria-pressed="false">Sound on</button></div>
 <section id="menu"><div class="kicker label">Texas Hill Country</div><h1>Blackbull<span>Roping Club</span></h1><p class="desc">Throw a few at Grandpa’s dummy. When you’re ready, step up to the marks or ride out of the box.</p>
@@ -1286,7 +1286,7 @@ function land(){
 }
 function cinch(){
  age=0;cast.locked=true;ranchAudio.play('tight');ranchAudio.catchPulse();
- if(moving()){finishRide(true);return}state='landed';catchCount++;currentStreak++;if(mode==='pen'){best.streak=Math.max(currentStreak,best.streak);save()}say('Clean catch',currentStreak>1?currentStreak+' in a row':'Both horns • loop set');recordThrow();updateHUD()
+ if(moving()){finishRide(true);return}state='landed';catchCount++;currentStreak++;globalThis.CabinetRecords?.score();if(mode==='pen'){best.streak=Math.max(currentStreak,best.streak);save()}say('Clean catch',currentStreak>1?currentStreak+' in a row':'Both horns • loop set');recordThrow();updateHUD()
 }
 function tick(dt){
  if(penReplay.open)return;
@@ -2644,7 +2644,7 @@ function drawFrame(time){
  requestAnimationFrame(drawFrame)
 }
 async function boot(){
- ranchMesh=buildRanch();frameMesh=buildFrame();headMesh=await buildHead();bakeShadows();updateCamera();$('#practice').disabled=false;$('#ride').disabled=false;$('#course').disabled=false;$('#tie').disabled=false;requestAnimationFrame(drawFrame)
+ ranchMesh=buildRanch();frameMesh=buildFrame();headMesh=await buildHead();bakeShadows();updateCamera();$('#practice').disabled=false;$('#ride').disabled=false;$('#course').disabled=false;$('#tie').disabled=false;if(new URLSearchParams(location.search).has('stamp'))selectMode('pen');requestAnimationFrame(drawFrame)
 }
 boot().catch(e=>{console.error(e);fail('Could not start the arena. '+e.message)});
 

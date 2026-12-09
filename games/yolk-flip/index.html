@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#120f0d">
-</head>
+<script src="../../cabinet-records.js"></script></head>
 <body>
 <title>Yolk Flip</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -5953,7 +5953,7 @@ function fsLanded(i, e, L) {
   if (FSS.state !== 'air') return;
   const ch = FSS.ch, W = ch.w, lz = FSS.launch || { p: 1, n: 1, H: 18, T: 0.39 };
   const n = Math.abs(L.k - Math.round((lz.phi0 || 0) / PI)), flipOk = !L.fold && n % 2 === 1;
-  const intact = !L.floor && !e.broken && e.health > 0;
+  const intact = !L.floor && !e.broken && e.health > 0;if(intact && flipOk) globalThis.CabinetRecords?.score();
   const lines = [];
   const add = (label, pts, max, note, ok = pts > 0) => { lines.push({ label, pts: Math.round(pts), max, note, ok }); return Math.round(pts); };
   // yolk

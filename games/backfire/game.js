@@ -3375,7 +3375,7 @@ class Game {
             case 'boot':
                 if (any) {
                     SND.init();
-                    this.setState('ident');
+                    if (globalThis.CabinetRecords?.circuit) this.startGame(); else this.setState('ident');
                     this.identFlags = 0;
                 }
                 break;
@@ -4134,7 +4134,7 @@ class Game {
             if (s.state === 0) {
                 if (!p.dead && dist2(s.x, s.y, p.x, p.y) < 13 * 13) {
                     s.state = 1;
-                    this.stats.rescued++;
+                    this.stats.rescued++;globalThis.CabinetRecords?.score();
                     this.addScore(500, s.x, s.y, COL.lime);
                     SND.rescue();
                     this.toast('RESCUED!', COL.lime);

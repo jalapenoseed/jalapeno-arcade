@@ -19,7 +19,7 @@ export function options(g){
 export function stakes(s,r,n){if(n>s.balance||n<0)return false;s.balance-=n;r.spent+=n;return true;}
 function done(s,r,payout,note){
  r.payout=Math.round(payout*100)/100;
- s.balance=Math.round((s.balance+payout)*100)/100;r.phase='done';r.net=Math.round((payout-r.spent)*100)/100;r.note=note;
+ s.balance=Math.round((s.balance+payout)*100)/100;r.phase='done';r.net=Math.round((payout-r.spent)*100)/100;r.note=note;if(r.net>0)globalThis.CabinetRecords?.score();
  s.history.unshift({id:r.id,net:r.net,at:Date.now(),note,...(r.number!==undefined?{number:r.number}:{})});s.history=s.history.slice(0,100);return r;
 }
 function rouletteReturn(bet,n){

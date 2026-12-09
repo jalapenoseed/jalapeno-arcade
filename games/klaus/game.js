@@ -1363,9 +1363,16 @@ var Post;
         get delivered() { return this.level.stops.filter(s => s.done).length; }
         get stampCount() { return this.bonus + this.level.stamps.filter(s => s.taken).length; }
         get next() { return this.level.stops.find(s => !s.done); }
-        nearest() { let result; for (const s of this.level.stops)
-            if (!s.done && (!result || Math.abs(s.x - this.x) < Math.abs(result.x - this.x)))
-                result = s; return result; }
+        nearest() {
+            let closest, reachable;
+            for (const stop of this.level.stops) {
+                if (stop.done) continue;
+                const distance = Math.abs(stop.x - this.x);
+                if (!closest || distance < Math.abs(closest.x - this.x)) closest = stop;
+                if (this.canSend(stop) && (!reachable || distance < Math.abs(reachable.x - this.x))) reachable = stop;
+            }
+            return reachable || closest;
+        }
         canSend(s = this.nearest()) {
             if (!s || s.done || this.flight || this.finished)
                 return false;
@@ -1570,7 +1577,7 @@ var Post;
                 f.t += dt;
                 if (f.t >= f.duration) {
                     this.flight = null;
-                    f.stop.done = true;
+                    f.stop.done = true;globalThis.CabinetRecords?.score();
                     this.checkpoint = Math.max(this.checkpoint, f.stop.x);
                     this.splits[this.level.stops.indexOf(f.stop)] = Math.round(this.elapsed * 1000);
                     this.burst(f.tx, f.ty, f.tz, ['#fff0b8', '#fcad70', '#79f4d5'], 22, 62);

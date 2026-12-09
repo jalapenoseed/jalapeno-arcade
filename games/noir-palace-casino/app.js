@@ -133,3 +133,5 @@ document.addEventListener('click',e=>{
 document.addEventListener('change',e=>{if(e.target.id==='stake'){wager=Number(e.target.value);table();}if(e.target.id==='num')num=e.target.value;});
 $('#table').addEventListener('cancel',e=>{e.preventDefault();closeGame();});
 render();
+
+if (globalThis.CabinetRecords?.circuit) openGame('blackjack');

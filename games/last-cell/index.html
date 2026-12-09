@@ -16,7 +16,7 @@
       radial-gradient(ellipse at center, rgba(0,0,0,0) 60%, rgba(0,0,0,0.45) 100%);
     mix-blend-mode: multiply; }
 </style>
-</head>
+<script src="../../cabinet-records.js"></script></head>
 <body>
 <div id="wrap"><canvas id="screen" width="384" height="216"></canvas><div id="crt"></div></div>
 <script>
@@ -2590,7 +2590,7 @@ function collect(p) {
     const pl = G.player;
     switch (p.kind) {
         case 'orb':
-            G.orbsGot++;
+            G.orbsGot++;globalThis.CabinetRecords?.score();
             G.addScore(25);
             AUDIO.sfx('orb');
             burst(p.x, p.y, p.z, 6, P.ewjYellow, 50, 1, 0.3);
@@ -5116,6 +5116,7 @@ class Game {
             case 'boot':
                 if (inp.anyPressed) {
                     AUDIO.init();
+                    if (globalThis.CabinetRecords?.circuit) { this.startStage(0); break; }
                     this.setState('ident');
                     AUDIO.sfx('seed');
                     this.identSfx = 0;

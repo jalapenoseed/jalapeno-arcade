@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lucky Seven · Brass Rail</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at center,#253c33,#0e1b19);color:#fff2ce;font:16px system-ui;min-height:100dvh;display:grid;place-items:center}main{width:min(95%,760px);text-align:center}header{display:flex;justify-content:space-between;align-items:baseline}h1{font:italic bold clamp(22px,4vw,38px) Georgia;margin:.3em 0}b{color:#dbb579}canvas{width:100%;max-height:56dvh;aspect-ratio:7/4;object-fit:contain;touch-action:none;display:block}p{min-height:1.5em;margin:.5em 0}button{border:1px solid #ad915c;background:#2a382e;color:#fff3cf;border-radius:6px;padding:9px 16px;cursor:pointer;font:inherit}button:focus-visible,canvas:focus-visible{outline:3px solid #fbd17c}
+</style><script src="../../cabinet-records.js"></script><main><header><h1>Brass Rail Greens</h1><b id="score"></b></header><canvas width="700" height="400" tabindex="0" aria-label="Coin golf green. Use left and right to aim, up and down for power, space to shoot."></canvas><p id="tip" role="status">Pull back anywhere on the felt and release. Bank off the brass rails.</p><button id="shoot">Shoot</button> <button id="reset">Reset hole</button></main><script>
+const canvas=document.querySelector('canvas'), ctx=canvas.getContext('2d'), tip=document.querySelector('#tip');
+const holes=[
+ {tee:[100,220],cup:[585,175],rails:[[345,165,22,126]],name:'Dogleg'},
+ {tee:[115,310],cup:[575,88],rails:[[275,44,20,160],[410,226,20,130]],name:'Switchback'},
+ {tee:[95,190],cup:[598,195],rails:[[300,100,22,108],[470,217,22,109]],name:'Needle eye'}
+];
+let hole=0,x,y,vx,vy,angle,power,shots,won,drag=null,previous=0;
+function reset(){[x,y]=holes[hole].tee;vx=vy=0;angle=-.32;power=320;shots=0;won=false;drag=null;tip.textContent='Pull back and release. Keyboard: arrows to aim and set power, space to shoot.';update()}
+function update(){document.querySelector('#score').textContent=holes[hole].name+' · '+shots+(shots===1?' shot':' shots');document.querySelector('#shoot').textContent=won?'Next green':'Shoot'}
+function hit(){if(won){hole=(hole+1)%holes.length;reset();return}if(vx||vy)return;vx=Math.cos(angle)*power;vy=Math.sin(angle)*power;shots++;update()}
+function point(e){const r=canvas.getBoundingClientRect(),scale=Math.min(r.width/700,r.height/400);return [(e.clientX-r.left-(r.width-700*scale)/2)/scale,(e.clientY-r.top-(r.height-400*scale)/2)/scale]}
+canvas.onpointerdown=e=>{if(vx||vy||won||drag)return;canvas.focus();canvas.setPointerCapture(e.pointerId);drag=[...point(e),e.pointerId]};
+function aim(e){if(!drag||drag[2]!==e.pointerId)return 0;const [px,py]=point(e),dx=drag[0]-px,dy=drag[1]-py;angle=Math.atan2(dy,dx);power=Math.max(75,Math.min(610,Math.hypot(dx,dy)*4.4));return Math.hypot(dx,dy)}
+canvas.onpointermove=aim;canvas.onpointerup=e=>{if(drag?.[2]!==e.pointerId)return;const n=aim(e);drag=null;if(n>4)hit()};canvas.onpointercancel=()=>drag=null;
+window.addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'||!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))return;e.preventDefault();if(e.key===' '&&!e.repeat)hit();if(e.key==='ArrowLeft')angle-=.06;if(e.key==='ArrowRight')angle+=.06;if(e.key==='ArrowUp')power=Math.min(610,power+20);if(e.key==='ArrowDown')power=Math.max(75,power-20)});
+document.querySelector('#shoot').onclick=hit;document.querySelector('#reset').onclick=reset;
+function step(dt){if(!vx&&!vy)return;const ox=x,oy=y;x+=vx*dt;y+=vy*dt;const damp=Math.exp(-.98*dt);vx*=damp;vy*=damp;
+ if(x<33||x>667){x=Math.max(33,Math.min(667,x));vx*=-.83}if(y<33||y>367){y=Math.max(33,Math.min(367,y));vy*=-.83}
+ for(const [a,b,w,h] of holes[hole].rails){if(x>a-9&&x<a+w+9&&y>b-9&&y<b+h+9){if(ox<=a-9||ox>=a+w+9){x=ox;vx*=-.83}else{y=oy;vy*=-.83}}}
+ const [cx,cy]=holes[hole].cup;if(Math.hypot(x-cx,y-cy)<17&&Math.hypot(vx,vy)<330){x=cx;y=cy;vx=vy=0;won=true;CabinetRecords.score();tip.textContent='Holed in '+shots+'! Take the next green.';update()}else if(Math.hypot(vx,vy)<8)vx=vy=0}
+function disk(a,b,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.arc(a,b,r,0,7);ctx.fill()}
+function draw(now){let dt=Math.min(.05,(now-previous)/1000);previous=now;for(let i=0;i<4;i++)step(dt/4);ctx.clearRect(0,0,700,400);ctx.fillStyle='#714c30';ctx.fillRect(6,6,688,388);ctx.fillStyle='#d2ac66';ctx.fillRect(15,15,670,370);ctx.fillStyle='#245448';ctx.fillRect(24,24,652,352);
+ for(let i=25;i<675;i+=40){ctx.fillStyle='#ffffff04';ctx.fillRect(i,24,20,352)}for(const [a,b,w,h] of holes[hole].rails){ctx.fillStyle='#142c26';ctx.fillRect(a+4,b+5,w,h);ctx.fillStyle='#aa804c';ctx.fillRect(a,b,w,h);ctx.fillStyle='#f0cd85';ctx.fillRect(a,b,w,4)}
+ const [cx,cy]=holes[hole].cup;disk(cx,cy,20,'#ddc78a');disk(cx,cy+1,16,'#0a1715');
+ if(!won){if(!vx&&!vy){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+Math.cos(angle)*power*.29,y+Math.sin(angle)*power*.29);ctx.strokeStyle='#f6deb3';ctx.setLineDash([5,6]);ctx.stroke();ctx.setLineDash([])}disk(x+2,y+4,11,'#163c31');disk(x,y,11,'#ad7835');disk(x,y-2,9,'#efd18c');disk(x,y-2,6,'#cca35e')}
+ requestAnimationFrame(draw)}
+reset();requestAnimationFrame(draw);
+</script></html>

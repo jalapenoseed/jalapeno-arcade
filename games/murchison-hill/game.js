@@ -195,7 +195,7 @@ function refreshControls(){
  $('change').hidden=phase==='paused'&&run.summitDistance>5;
 }
 function launch(){if(!hill)return;clearInput();setPhase('play');sendoff=1;pick(mode,true);badge(groupOut?'Everybody ready?':'You’re up!');tone(450,.13);updateHUD()}
-function saveSplit(){const score=run.split,key=mode+(groupOut?'.group':'');let record=!marks[key]||marks[key]>score;
+function saveSplit(){globalThis.CabinetRecords?.score();const score=run.split,key=mode+(groupOut?'.group':'');let record=!marks[key]||marks[key]>score;
  if(record){marks[key]=score;try{localStorage.setItem(pref,JSON.stringify(marks))}catch{}}
  badge((record?'Best split · ':'Field split · ')+formats(score));tone(730,.22)
 }

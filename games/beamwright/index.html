@@ -243,7 +243,7 @@ button:focus-visible, .input:focus-visible { outline: 3px solid var(--vfd); outl
 
 </style>
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}</style>
-</head>
+<script src="../../cabinet-records.js"></script></head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
 <div id="app">
@@ -2287,7 +2287,7 @@ function checkWin(now) {
   if (!S.winShown && now - S.winAt > 650) { S.winShown = true; showWin(); }
 }
 function starsFor(n, par) { return n <= par ? 3 : n <= par + 1 ? 2 : 1; }
-function showWin() {
+function showWin() {globalThis.CabinetRecords?.score();
   const L = S.level, n = S.placed.length;
   if (S.li === -2) {
     $('#winEyebrow').textContent = `${L.name} · all cells lit`;
@@ -3043,7 +3043,9 @@ if (window.ResizeObserver) new ResizeObserver(() => layout()).observe(stage);
 
 window.claude?.hot?.snapshot?.(() => ({ screen: S.screen, li: S.li, placed: S.placed.map(({ type, x, y, a }) => ({ type, x, y, a })) }));
 // gate: browsers need a tap before sound can play, so the bench waits to be switched on
-$('#gateBtn').onclick = () => { AU.init(); startIdent(); };
+const stampBench = new URLSearchParams(location.search).has('stamp');
+if (stampBench) $('#gateBtn').textContent = 'Start the first bench';
+$('#gateBtn').onclick = () => { if (stampBench) startPlay(0); else { AU.init(); startIdent(); } };
 ['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, e => {
   if (S.screen === 'ident' && performance.now() - S.identT0 > 400) { e.stopPropagation(); toTitle(); }   // skip the ident
 }, true));

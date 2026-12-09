@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Terra Cognita · Border Desk</title><script src="../../cabinet-records.js"></script>
+<style>*{box-sizing:border-box}body{margin:0;background:#102d32;color:#f2ecd7;font:16px/1.4 system-ui}main{width:min(92%,740px);margin:clamp(10px,4vh,44px) auto}header{display:flex;align-items:baseline;justify-content:space-between}h1{font:italic 700 clamp(24px,5vw,42px) Georgia;margin:0}#round{font:600 13px ui-monospace,monospace;color:#f4cc8c}article{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin:12px 0;padding:16px;background:#173c40;border:1px solid #54706b;border-radius:8px}canvas{width:100%;height:auto}p{margin:8px 0}#options{display:grid;grid-template-columns:1fr 1fr;gap:8px}button{min-height:45px;padding:8px 12px;background:#24494a;color:#fff3d8;border:1px solid #69827b;border-radius:5px;font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #e4bf75}button:disabled{opacity:.8;cursor:default}.correct,#next{background:#bcd899;color:#172e26}.miss{background:#723d38}footer{margin:14px 0;font-size:11px;color:#afc2ba}a{color:inherit}@media(max-width:480px){article{grid-template-columns:42% 1fr;padding:8px;gap:9px}article p{font-size:.87rem}}</style>
+<main><header><h1>Border Desk</h1><b id="round"></b></header><article><canvas width="420" height="320" aria-label="Country outline"></canvas><div><b id="region"></b><p id="clue"></p><p id="extra" hidden></p><button id="hint">Reveal capital</button></div></article><div id="options"></div><p id="answer" role="status">Identify the country from its outline and land borders.</p><button id="next" hidden>Next dispatch →</button><footer>Map and border data adapted from Terra Cognita, Natural Earth and <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener">Countries</a>. <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL 1.0</a> · <a href="field-data.json" download>Download data</a></footer></main>
+<script>
+const by=id=>document.getElementById(id),ctx=document.querySelector('canvas').getContext('2d');
+function shuffle(list){const copy=[...list];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]}return copy}
+function chart(points){ctx.fillStyle='#143438';ctx.fillRect(0,0,420,320);ctx.strokeStyle='#26494c';ctx.lineWidth=1;
+ for(let i=0;i<420;i+=32){ctx.beginPath();ctx.moveTo(i,0);ctx.lineTo(i,320);ctx.stroke()}for(let i=0;i<320;i+=32){ctx.beginPath();ctx.moveTo(0,i);ctx.lineTo(420,i);ctx.stroke()}
+ const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),left=Math.min(...xs),right=Math.max(...xs),low=Math.min(...ys),high=Math.max(...ys);
+ const cos=Math.cos((high+low)*Math.PI/360),scale=Math.min(372/((right-left)*cos),272/(high-low));ctx.beginPath();
+ points.forEach(([a,b],i)=>ctx[i?'lineTo':'moveTo'](210+(a-(left+right)/2)*cos*scale,160-(b-(high+low)/2)*scale));
+ ctx.closePath();ctx.fillStyle='#8fae84';ctx.fill();ctx.strokeStyle='#ecd8a9';ctx.lineWidth=2.5;ctx.stroke()}
+async function start(){let data;try{const res=await fetch('field-data.json');if(!res.ok)throw Error();data=await res.json()}catch{by('answer').textContent='The map data could not load.';by('next').hidden=false;by('next').textContent='Try again';by('next').onclick=start;return}
+ let deck=shuffle(data),n=0,correct=0;
+ function show(){if(!deck.length)deck=shuffle(data);const place=deck.pop();n++;chart(place.shape);by('region').textContent=place.subregion;
+ by('round').textContent='Dispatch '+n+' / 5';by('clue').textContent='Shares a land border with '+place.near+'.';by('extra').textContent='Capital: '+place.capital;
+ by('extra').hidden=true;by('hint').hidden=false;by('hint').onclick=()=>{by('extra').hidden=false;by('hint').hidden=true};
+ by('next').hidden=true;by('answer').textContent='Which country is outlined?';const opts=by('options');opts.replaceChildren();
+ const local=shuffle(data.filter(c=>c.region===place.region&&c!==place));const choices=shuffle([place,...local.slice(0,3)]);
+ for(const item of choices){const button=document.createElement('button');button.textContent=item.name;opts.append(button);button.onclick=()=>{
+ const ok=item===place;if(ok){correct++;CabinetRecords.score()}else button.className='miss';
+ for(const b of opts.children){b.disabled=true;if(b.textContent===place.name)b.className='correct'}by('extra').hidden=false;by('hint').hidden=true;
+ by('answer').textContent=(ok?'Correct. ':'That was '+place.name+'. ')+(n===5?'Final score '+correct+' / 5.':'Score '+correct+' / '+n+'.');by('next').hidden=false;by('next').textContent=n===5?'New set →':'Next dispatch →';by('next').focus()}}}
+ by('next').onclick=()=>{if(n===5){n=0;correct=0}show()};show()}
+start();
+</script></html>

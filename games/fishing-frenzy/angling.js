@@ -2,9 +2,13 @@ function transition(next){clearCrank();phase=next;elapsed=0;action.dataset.phase
 function log(message){$('notice').hidden=false;$('notice').textContent=message;noticeTime=4}
 function updateUI(){
  const fight=phase==='fight',running=fight&&run>.54;
- const heads={ready:names[state.selectedSpot],charge:'Loading the rod',flight:'Casting',wait:'Watch the float',strike:'Float down!',fight:running?'Fish running':'Wind in line'};
+ const danger=fight&&loadPct>=82;
+ const heads={ready:names[state.selectedSpot],charge:'Loading the rod',flight:'Casting',wait:'Watch the float',strike:'Float down!',fight:danger?'Ease the drag':running?'Fish running':'Wind in line'};
  const tips={ready:'Flick up on the water to cast. A faster flick goes farther.',charge:Math.round(8+power*37)+' m cast',flight:'',wait:'Look for the red tip to dive.',strike:'Flick up or tap Set hook.',fight:Math.round(meters)+' m out  /  '+Math.round(loadPct)+'% tension / Turn the reel'};
- $('headline').textContent=heads[phase];$('hint').textContent=tips[phase];
+ const headline=$('headline'), hint=$('hint');
+ if(headline.textContent!==heads[phase])headline.textContent=heads[phase];
+ if(hint.textContent!==tips[phase])hint.textContent=tips[phase];
+ headline.classList.toggle('strain',danger);
  action.textContent=({ready:'Hold to cast',charge:'Release',flight:'Casting',wait:'Retrieve',strike:'Set hook',fight:'Hold to reel'})[phase];
  $('meter').hidden=phase!=='charge'&&!fight;$('meter').value=fight?loadPct:power*100;
  wheel.hidden=!fight;$('dragLabel').hidden=!fight;$('spot').disabled=phase!=='ready';
@@ -27,7 +31,7 @@ function wake(){try{sound??=new AudioContext();if(sound.state==='suspended')soun
 function beep(){tone(480,.1)}
 function land(){
  const f={name:fish.name,weight:fish.weightKg,color:fish.color,value:fish.value,rare:fish.rare,id:fish.id};
- state.caught.push(f);state.leaderboard.push(f);state.leaderboard.sort((a,b)=>b.weight-a.weight);state.leaderboard=state.leaderboard.slice(0,10);
+ state.caught.push(f);globalThis.CabinetRecords?.score();state.leaderboard.push(f);state.leaderboard.sort((a,b)=>b.weight-a.weight);state.leaderboard=state.leaderboard.slice(0,10);
  state.score+=Math.round(f.value+f.weight*10);state.xp+=Math.round(f.value/2+f.weight*4);
  while(state.xp>=state.level*80){state.xp-=state.level*80;state.level++}
  state.rodHealth=Math.max(5,state.rodHealth-.4);save();transition('ready');log('Landed '+f.name+'  /  '+f.weight+' kg  /  '+money(f.value)+' in your creel');noticeTime=8;tone(860,.22);showCatch(f)
