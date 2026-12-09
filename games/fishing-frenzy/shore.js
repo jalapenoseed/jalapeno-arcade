@@ -53,8 +53,21 @@ function draw(){
  if(phase==='ready'||phase==='charge'){
  for(const side of [.21,.79]){const t=(time*.36+side)%1;ctx.strokeStyle='rgba(249,231,189,'+(.58*(1-t))+')';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(w*side,h*(side<.5?.6:.54),2+t*25,1+t*6,0,0,Math.PI*2);ctx.stroke()}
  let y=h*(.83-(phase==='charge'?(.18+power*.80):.52)*.39);ctx.beginPath();ctx.ellipse(w*aim,y,17,5,0,0,Math.PI*2);ctx.strokeStyle='#ffe4a9';ctx.lineWidth=2;ctx.stroke()}
- let bend=inFight?loadPct/100:0,tipX=w*(.54+.12*bend),tipY=h*(.46+.16*bend-(phase==='charge'?.14*power:0));
+ let bend=inFight?loadPct/100:0,tipX=w*(.54+.12*bend+(aim-.5)*.19+(phase==='flight'?.075*Math.exp(-fly*4)*Math.cos(fly*6):0)),tipY=h*(.46+(phase==='flight'?.13*Math.sin(fly*Math.PI*2)*(1-fly):0)+.16*bend-(phase==='charge'?.14*power:0));
  if(active){ctx.beginPath();ctx.moveTo(tipX,tipY);ctx.quadraticCurveTo((tipX+fx)/2,(tipY+fy)/2+(inFight?2:12),fx,fy);ctx.strokeStyle='#f5f3d0bc';ctx.lineWidth=1;ctx.stroke()}
  let baseX=w*.89,baseY=h*1.05;
  for(let i=0;i<23;i++){const pos=t=>[baseX+(tipX-baseX)*t,baseY+(tipY-baseY)*t-Math.sin(t*Math.PI)*h*(.025+.12*bend)];path([pos(i/23),pos((i+1)/23)],i<5?(i%2?'#b28a54':'#cca36d'):i%5===0?'#c6a67c':'#26393b',Math.max(1.6,(1-i/23)*10))}
+ // Guides follow the loaded blank. The line and the rod share the same tip.
+ for(const t of [.36,.56,.73,.88]){
+ const x=baseX+(tipX-baseX)*t,y=baseY+(tipY-baseY)*t-Math.sin(t*Math.PI)*h*(.025+.12*bend);
+ ctx.beginPath();ctx.ellipse(x-3,y+2,1.6+3*(1-t),2.2+3*(1-t),-.5,0,Math.PI*2);
+ ctx.strokeStyle='#b7b7a2';ctx.lineWidth=1.3;ctx.stroke()
+ }
+ const seatX=baseX+(tipX-baseX)*.27,seatY=baseY+(tipY-baseY)*.27-Math.sin(.27*Math.PI)*h*(.025+.12*bend);
+ ctx.save();ctx.translate(seatX-12,seatY+8);ctx.rotate(-.42);path([[0,0],[12,-7]],'#9b9a89',4);
+ const metal=ctx.createLinearGradient(-13,-8,13,8);metal.addColorStop(0,'#c9bda3');metal.addColorStop(.44,'#596563');metal.addColorStop(1,'#293938');
+ ctx.fillStyle=metal;ctx.beginPath();ctx.ellipse(0,0,15,11,0,0,Math.PI*2);ctx.fill();
+ const angle=spoolAngle+(held&&inFight?time*6:0),hx=14*Math.cos(angle),hy=9*Math.sin(angle);
+ path([[0,0],[hx,hy]],'#d1bf91',3);ctx.beginPath();ctx.ellipse(hx,hy,4,3,0,0,Math.PI*2);ctx.fillStyle='#3a3026';ctx.fill();ctx.restore();
+
 }

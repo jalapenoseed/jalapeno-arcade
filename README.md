@@ -1,6 +1,6 @@
 # Jalapeño Seed Arcade
 
-Fourteen browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
+Fifteen browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
 
 **[Enter the arcade](https://jalapenoseed.github.io/jalapeno-arcade/)**
 
@@ -8,6 +8,7 @@ Fourteen browser games from Jalapeño Seed Productions. Pick a cabinet to play s
 
 | Play | What you do | Mode |
 |---|---|---|
+| [Klaus: The Midnight Post](https://jalapenoseed.github.io/jalapeno-arcade/games/klaus/) | Run snowy delivery routes. | Solo |
 | [Fishing Frenzy Deluxe](https://jalapenoseed.github.io/jalapeno-arcade/games/fishing-frenzy/) | Aim for rising fish, load the rod and play each run with adjustable drag. | Solo |
 | [Noir Palace Casino](https://jalapenoseed.github.io/jalapeno-arcade/games/noir-palace-casino/) | Take a seat at blackjack, poker or roulette, or visit the dice and slot machines. | Solo |
 | [Beamwright](https://jalapenoseed.github.io/jalapeno-arcade/games/beamwright/) | Turn mirrors and split beams through prisms to light every photocell. | Solo |

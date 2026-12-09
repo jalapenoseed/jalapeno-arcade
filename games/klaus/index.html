@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0e182b"><title>Midnight Post • A Klaus Adventure</title><link rel="icon" href="data:,"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="cabinet" aria-label="Midnight Post game">
+<header class="mast"><div class="brand"><canvas id="crest" aria-hidden="true" width="48" height="34"></canvas><div><div class="brand-sub">KLAUS · EXPRESS CIRCUIT</div><h1><canvas id="titleArt" aria-label="Midnight Post">Midnight Post</canvas></h1></div></div><div class="mast-tools"><button id="courses" aria-label="Choose course and difficulty" title="Choose course and difficulty"><i data-icon="pin"></i><span>Courses</span></button><button id="retry" aria-label="Instant retry" title="Instant retry"><b aria-hidden="true">↻</b><span>Retry</span></button><button id="audio" title="Toggle sound" aria-label="Mute sound"><i data-icon="sound"></i><span>Sound on</span></button><button id="pause" title="Pause" aria-label="Pause game"><i data-icon="pause"></i><span>Pause</span></button><button class="square" id="help" title="How to play" aria-label="How to play"><i data-icon="help"></i></button></div></header>
+<section class="scene" aria-label="Delivery route"><canvas id="field" tabindex="0" aria-label="Smeerensburg delivery game"></canvas>
+<div class="hud"><div class="jesper-hud"><div class="portrait"><canvas id="portrait" width="64" height="64" aria-hidden="true"></canvas></div><div class="jesper-info"><b>JESPER</b><div id="hearts" aria-label="Run speed"></div></div></div>
+<div class="race-clock"><small id="raceClass">STANDARD</small><strong id="raceTime">0:00.00</strong><span id="pace">First attempt</span></div><div class="totals"><div><canvas id="envelopeIcon" width="20" height="20" aria-hidden="true"></canvas><span><small>DELIVERIES</small><strong id="deliveryCount">0 / 5</strong></span></div><div><canvas id="stampIcon" width="20" height="20" aria-hidden="true"></canvas><span><small>STAMPS</small><strong id="stampCount">00</strong></span></div></div></div>
+<div class="race-track" aria-hidden="true"><div id="railProgress"></div></div><div id="notice" role="status"></div><div id="actionHint" class="hint"><kbd id="hintKey">X</kbd><span id="hintText"></span></div>
+<div class="scene-corner c1"></div><div class="scene-corner c2"></div>
+</section>
+<section class="dash" aria-label="Postal route dashboard">
+<button class="route-card" id="ledger" title="Open course card"><div class="route-emblem"><i data-icon="pin"></i></div><div class="route-body"><div class="micro"><span id="routeNo">ROUTE 01 / 03</span><span class="dashline"></span></div><h2 id="routeName">Frostwharf</h2><div id="progress" aria-label="Route progress"></div></div></button>
+<div class="dispatch"><div class="micro">NEXT DELIVERY</div><div class="dispatch-name" id="nextTitle">Astrid’s window</div><div class="dispatch-note" id="nextNote">A letter from the mainland</div></div>
+<div class="setup-box">
+<div class="input-box"><label class="micro" for="controlMode">CONTROLS</label><select id="controlMode"><option value="keyboard">Keyboard</option><option value="mouse">Mouse</option><option value="controller">Controller</option><option value="touch">Touch</option></select></div>
+<div class="camera-box"><div class="micro">VIEW</div><div id="views" role="group" aria-label="View"><button data-view="0">Side</button><button data-view="1">Iso</button></div></div>
+</div>
+</section>
+<div class="control-key"><div id="bindingLegend" aria-label="Selected controls"></div><span class="service"><b>✦</b> SMEERENSBURG POSTAL SERVICE</span></div>
+<div class="touchbar"><div><button data-hold="-1" aria-label="Move left">◀</button><button data-hold="1" aria-label="Move right">▶</button></div><div><button id="touchJump">Jump</button><button id="touchSend">Deliver</button></div></div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="sheet"><div class="sheet-cap"><span class="micro">SMEERENSBURG POSTAL SERVICE</span><button id="close" class="square" aria-label="Close dialog">×</button></div><div id="modalMain"></div></div></dialog>
+<div id="sr" class="sr" aria-live="polite"></div>
+<script defer src="game.js"></script></body></html>
