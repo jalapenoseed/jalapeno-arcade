@@ -1,5 +1,6 @@
 'use strict';
 const games = [
+ ["lucky-seven-open","The Lucky Seven Open","solo","Coin golf & course builder","Flick through the seven-hole Night Tour, pass the phone for a match, or build a hole for the public course board."],
  ["klaus","Klaus: The Midnight Post","solo","Snowy delivery platformer","Race through Smeerensburg, jump between delivery stops and finish your postal route."],
  ["fishing-frenzy", "Fishing Frenzy Deluxe", "solo", "Freshwater fishing", "Aim for rising fish, load the rod and play each run with adjustable drag."],
  ["noir-palace-casino", "Noir Palace Casino", "solo", "Play-money casino", "Take a seat at blackjack, poker or roulette, or visit the dice and slot machines."],
