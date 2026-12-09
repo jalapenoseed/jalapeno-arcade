@@ -1,6 +1,6 @@
 # Jalapeño Seed Arcade
 
-Ten browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
+Fourteen browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
 
 **[Enter the arcade](https://jalapenoseed.github.io/jalapeno-arcade/)**
 
@@ -8,6 +8,10 @@ Ten browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, 
 
 | Play | What you do | Mode |
 |---|---|---|
+| [Fishing Frenzy: Wildwater](https://jalapenoseed.github.io/jalapeno-arcade/games/fishing-frenzy/) | Charge a cast, set the hook and play the fish across five fishing spots. | Solo |
+| [Noir Palace Casino](https://jalapenoseed.github.io/jalapeno-arcade/games/noir-palace-casino/) | Take a seat at blackjack, poker or roulette, or visit the dice and slot machines. | Solo |
+| [Beamwright](https://jalapenoseed.github.io/jalapeno-arcade/games/beamwright/) | Turn mirrors and split beams through prisms to light every photocell. | Solo |
+| [Yolk Flip](https://jalapenoseed.github.io/jalapeno-arcade/games/yolk-flip/) | Land a clean egg flip in Flip School, then clock in for a four-skillet diner shift. | Solo |
 | [Murchison Hill](https://jalapenoseed.github.io/jalapeno-arcade/games/murchison-hill/) | Ride the hill, throw paper airplanes, or join pickup soccer and chipping practice on foot. | Solo with CPU friends |
 | [Blackbull Roping Club](https://jalapenoseed.github.io/jalapeno-arcade/games/blackbull/) | Ride a timed tie-down, compete for the local arena record, or practice on the roping dummy. | Solo |
 | [BŌSŌ ’86](https://jalapenoseed.github.io/jalapeno-arcade/#boso86) | Drift and brawl on stacked-sprite motorcycles. | Shared cabinet |

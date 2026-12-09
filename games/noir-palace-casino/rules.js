@@ -1,0 +1,32 @@
+import {findGame} from './catalog.js';
+const rules={
+ royal:'Three independent reels. Any pair returns 2× your stake, three matching symbols return 12×, and triple sevens return 40×.',
+ neon:'Diamonds are wild. A line that can make three matching symbols returns 5×, and three diamonds return 40×.',
+ fruit:'Three cherries return 40×. Three of any other fruit or bells return 12×. Leftmost cherries return 2× for one or 4× for two.',
+ euro:'A single-zero wheel has pockets 0–36. Outside bets return 2×, dozens return 3×, and a straight-up number returns 36×. Zero wins only as a straight-up pick.',
+ american:'A double-zero wheel has pockets 0, 00 and 1–36. Outside bets return 2×, dozens return 3×, and straight-up bets return 36×. Both green pockets lose outside bets.',
+ craps:'On the first roll, Pass wins on 7 or 11 and loses on 2, 3 or 12. Any other total becomes the point. Roll the point again before a 7 to win. Don’t pass takes the opposite side and pushes on a come-out 12. A win returns 2×.',
+ sicbo:'Roll three dice. Small covers 4–10 and Big covers 11–17. Triples lose both. Small and Big return 2×, any triple returns 25×. Exact totals 4/17, 5/16, 6/15, 7/14, 8/13, 9/12 and 10/11 return 51×, 19×, 15×, 13×, 9×, 7× and 7× respectively.',
+ hiroll:'Two dice decide the total. Over or under seven returns 2×. Exactly seven returns 5×.',
+ blackjack:'Beat the dealer without going over 21. The dealer stands on all 17s. A two-card natural pays 3:2, ties push. Double on two cards or split one equal-rank pair for a matching stake. Split aces take one card each. Split 21 pays even money.',
+ baccarat:'Choose Player, Banker or Tie. The last digit of the total is the score. Tens and faces count zero, aces count one. The table follows punto banco third-card rules. Player returns 2×, Banker 1.95× and Tie 9×. On a tie the two side bets push.',
+ war:'High card wins. On a tie, surrender for half your stake or match it to go to war. After three burn cards, a war win returns 3× your original stake and a second tie returns 4×.',
+ jacks:'Hold any cards and draw once. Returns in multiples of your stake: high pair (J–A) 1, two pair 2, trips 3, straight 4, flush 6, full house 9, quads 25, straight flush 50, royal flush 250.',
+ bonus:'Hold any cards and draw once. High pair 1×, two pair 2×, trips 3×, straight 4×, flush 5×, full house 8×. Quad aces 80×, quad twos–fours 40×, other quads 25×. Straight flush 50×, royal flush 250×.',
+ holdem:'Use your best five cards from two hole cards and five community cards.',
+ short:'Play Hold’em with a 36-card deck, six through ace. A flush beats a full house. A-6-7-8-9 is the lowest straight.',
+ omaha:'Use exactly two of your four hole cards and exactly three community cards.',
+ omaha8:'Use exactly two hole cards and three community cards for each half. High takes half, and the best five distinct ranks eight or lower take half. Aces are low for the low half. If no low qualifies, high takes all.',
+ pine:'Start with three hole cards. Discard one before the preflop betting round, then play Hold’em.',
+ crazy:'Start with three hole cards. Discard one after flop betting, then finish the hand as Hold’em.',
+ stud:'Two cards down, one up to start. Fourth, fifth and sixth streets are face up. Seventh street is down. Best five of seven wins.',
+ stud8:'Seven-card stud with a split pot. A five-card unpaired eight-or-better low qualifies for half. Aces play low for that half. Without a qualifying low, high scoops.',
+ razz:'Seven-card stud for the lowest ace-to-five hand. Aces are low. Straights and flushes do not count against you. The wheel, A-2-3-4-5, is best.',
+ draw:'Bet, replace any number of cards once, then bet again. Highest five-card hand wins.',
+ a5:'One draw for the lowest five-card hand. Aces are low. Straights and flushes are ignored.',
+ deuce:'One draw for the lowest five-card hand. Aces are high. Pairs, straights and flushes count against you. An unsuited 7-5-4-3-2 is best.',
+ triple:'Three draws for the lowest deuce-to-seven hand. Aces are high, and pairs, straights and flushes count against you.',
+ badugi:'Three draws. Build a low hand with distinct ranks and suits. Aces are low. More qualifying cards beat fewer, then lower ranks win.',
+ horse:'Each deal rotates to the next game: Hold’em, Omaha Hi-Lo, Razz, Stud, then Stud Hi-Lo.'
+};
+export function getRules(id,mode){return rules[id]+(id==='horse'&&mode?' Current game: '+rules[mode]:'')+(findGame(id).group==='Poker'?' Club betting rules: heads-up against the house. Both ante one stake. You act first on each street, and bets are fixed at one stake with a single raise allowed.':'');}

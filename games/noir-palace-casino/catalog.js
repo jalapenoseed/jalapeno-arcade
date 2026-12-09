@@ -1,0 +1,32 @@
+export const games=[
+['holdem','Texas Hold’em','Poker','poker','Community cards'],
+['euro','European Roulette','Tables','roulette','Single zero'],
+['craps','Craps','Dice','dice','Pass line'],
+['blackjack','Blackjack','Tables','blackjack','Classic 21'],
+['royal','Royal Sevens','Slots','slots','Three-reel slots'],
+['baccarat','Baccarat','Tables','baccarat','Punto banco'],
+['jacks','Jacks or Better','Video poker','video','Five-card draw'],
+['omaha','Omaha','Poker','poker','Four hole cards'],
+['sicbo','Sic Bo','Dice','dice','Three dice'],
+['american','American Roulette','Tables','roulette','Double zero'],
+['neon','Neon Diamonds','Slots','video','Diamond wilds'],
+['stud','Seven-Card Stud','Poker','blackjack','Open-card poker'],
+['omaha8','Omaha Hi-Lo','Poker','baccarat','Eight or better'],
+['draw','Five-Card Draw','Poker','poker','Single draw'],
+['short','Short Deck','Poker','blackjack','Six-plus hold’em'],
+['pine','Pineapple','Poker','poker','Discard before flop'],
+['crazy','Crazy Pineapple','Poker','baccarat','Discard after flop betting'],
+['stud8','Stud Hi-Lo','Poker','blackjack','Split pot'],
+['razz','Razz','Poker','poker','Ace-to-five low'],
+['deuce','2–7 Single Draw','Poker','video','Deuce-to-seven low'],
+['triple','2–7 Triple Draw','Poker','blackjack','Three draws'],
+['a5','Ace-to-Five Draw','Poker','poker','California lowball'],
+['badugi','Badugi','Poker','baccarat','Four-card low'],
+['horse','H.O.R.S.E.','Poker','poker','Five-game rotation'],
+['fruit','Orchard Gold','Slots','slots','Fruit reels'],
+['bonus','Bonus Poker','Video poker','video','Four-ace bonus'],
+['hiroll','High Roller','Dice','dice','Over or under seven'],
+['war','Casino War','Tables','blackjack','High card']
+].map(([id,name,group,art,sub])=>({id,name,group,art,sub}));
+export const findGame=id=>games.find(g=>g.id===id);
+export const featured=[{id:'royal',a:'Royal',b:'Sevens',tag:'Featured slot',copy:'Three reels. A royal flush of gold.',art:'hero'},{id:'holdem',a:'Texas',b:'Hold’em',tag:'Featured poker',copy:'Take a seat at the heads-up table.',art:'poker'},{id:'euro',a:'European',b:'Roulette',tag:'Featured table',copy:'Pick your number on the single-zero wheel.',art:'roulette'}];
