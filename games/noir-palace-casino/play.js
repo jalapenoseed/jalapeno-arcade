@@ -18,12 +18,26 @@ export function options(g){
 }
 export function stakes(s,r,n){if(n>s.balance||n<0)return false;s.balance-=n;r.spent+=n;return true;}
 function done(s,r,payout,note){
+ r.payout=Math.round(payout*100)/100;
  s.balance=Math.round((s.balance+payout)*100)/100;r.phase='done';r.net=Math.round((payout-r.spent)*100)/100;r.note=note;
- s.history.unshift({id:r.id,net:r.net,at:Date.now(),note});s.history=s.history.slice(0,100);return r;
+ s.history.unshift({id:r.id,net:r.net,at:Date.now(),note,...(r.number!==undefined?{number:r.number}:{})});s.history=s.history.slice(0,100);return r;
 }
-export function start(s,id,wager,pick='',num=0){
- const g=findGame(id);if(!g||!bets.includes(wager)||s.balance<wager||s.rounds[id]&&s.rounds[id].phase!=='done')return;
- const r={id,wager,spent:0,phase:'play',pick:options(g).includes(pick)?pick:options(g)[0],num,selected:[],note:''};s.rounds[id]=r;stakes(s,r,wager);
+function rouletteReturn(bet,n){
+ const live=Number(n)>0, index=roulettePicks.indexOf(bet.pick);
+ const wins=[redNums.includes(n),live&&!redNums.includes(n),live&&n%2===1,live&&n%2===0,live&&n<=18,live&&n>=19,live&&n<=12,n>=13&&n<=24,n>=25,String(n)===String(bet.num)];
+ return wins[index]?bet.amount*(index===9?36:index>=6?3:2):0;
+}
+export function validTicket(ticket,id){
+ return Array.isArray(ticket)&&ticket.length>0&&ticket.length<=100&&ticket.every(b=>b&&bets.includes(b.amount)&&roulettePicks.includes(b.pick)&&(b.pick!=='Straight up'||/^(?:0|[1-9]|[12][0-9]|3[0-6])$/.test(String(b.num))||(id==='american'&&b.num==='00')));
+}
+export function start(s,id,wager,pick='',num=0,ticket=null){
+ const g=findGame(id);if(!g||!bets.includes(wager)||(!ticket&&s.balance<wager)||s.rounds[id]&&s.rounds[id].phase!=='done')return;
+ const wheel=id==='euro'||id==='american';
+ if(wheel){
+  ticket=ticket??[{pick:pick||'Red',num,amount:wager}];
+  if(!validTicket(ticket,id)||ticket.reduce((sum,b)=>sum+b.amount,0)>s.balance)return;
+ }
+ const r={id,wager,spent:0,phase:'play',pick:options(g).includes(pick)?pick:options(g)[0],num,selected:[],note:''};s.rounds[id]=r;stakes(s,r,wheel?ticket.reduce((sum,b)=>sum+b.amount,0):wager);
  if(g.group==='Poker'){r.mode=id==='horse'?horse[s.horse++%horse.length]:id; initPoker(r);return r;}
  if(g.group==='Slots'){
    r.reels=Array.from({length:3},()=>rand(6));let mult=0;
@@ -35,9 +49,10 @@ export function start(s,id,wager,pick='',num=0){
  }
  if(g.id==='euro'||g.id==='american'){
    const index=rand(id==='euro'?37:38),n=index===37?'00':index;r.number=n;
-   const normal=Number(n)>0, idx=roulettePicks.indexOf(r.pick);
-   let win=[redNums.includes(n),normal&&!redNums.includes(n),normal&&n%2===1,normal&&n%2===0,normal&&n<=18,normal&&n>=19,normal&&n<=12,n>=13&&n<=24,n>=25,String(num)===String(n)][idx];
-   const mult=idx===9?36:idx>=6?3:2;return done(s,r,win?wager*mult:0,'Ball landed on '+n+' '+(normal?(redNums.includes(n)?'red':'black'):'green')+' · '+r.pick+(idx===9?' '+num:''));
+   r.ticket=ticket.map(b=>({...b}));const payout=ticket.reduce((sum,bet)=>sum+rouletteReturn(bet,n),0);
+   const color=Number(n)===0?'green':redNums.includes(n)?'red':'black';
+   return done(s,r,payout,'Ball landed on '+n+' '+color);
+
  }
  if(g.group==='Dice')return roll(s,r);
  r.deck=deck();const take=()=>r.deck.pop();
@@ -69,14 +84,14 @@ function roll(s,r){
  return done(s,r,m*w,'Rolled '+n+(m?' · '+m+'× stake':' · '+r.pick+' loses'));
 }
 function nextBlackjack(s,r){
- r.index++;if(r.index<r.hands.length){r.note='Play hand '+(r.index+1);return r;}
+ r.index++;while(r.index<r.hands.length&&bj(r.hands[r.index].cards)===21)r.index++;if(r.index<r.hands.length){r.note='Play hand '+(r.index+1);return r;}
  if(r.hands.some(h=>bj(h.cards)<=21))while(bj(r.dealer)<17)r.dealer.push(r.deck.pop());
  const d=bj(r.dealer);let payout=0;
  const results=r.hands.map(h=>{const p=bj(h.cards);let m=p>21?0:d>21||p>d?2:p===d?1:0;payout+=m*h.stake;return p+' · '+['Lost','Push','Won'][m];});
  return done(s,r,payout,'Dealer '+d+' / '+results.join(' / '));
 }
 function initPoker(r){
- const m=r.mode;r.deck=deck(m==='short');r.pot=2*r.wager;r.street=0;r.board=[];r.up=isStud(m);r.toCall=0;r.cpuBet=false;r.phase='bet';
+ const m=r.mode;r.deck=deck(m==='short');r.pot=2*r.wager;r.street=0;r.board=[];r.up=isStud(m);r.accountedBets=true;r.toCall=0;r.cpuBet=false;r.phase='bet';
  const n=isStud(m)?3:hasDraw(m)?m==='badugi'?4:5:m.startsWith('omaha')?4:['crazy','pine'].includes(m)?3:2;
  r.hand=[];r.bot=[];for(let i=0;i<n;i++){r.hand.push(r.deck.pop());r.bot.push(r.deck.pop());}
  r.note='Both players ante '+r.wager+'. Your action.';if(m==='pine'){r.phase='discard';r.note='Choose one hole card to discard before betting.';}
@@ -103,9 +118,17 @@ function confidence(r){
  }
  const rs=h.map(rank);return Math.min(.95,.09+Math.max(...rs)/35+(new Set(rs).size<rs.length?.33:0));
 }
+function showdownName(v){
+ const [,high,next]=v.score;
+ if(high<0)return v.name;
+ if(['One pair','Three of a kind','Four of a kind'].includes(v.name))return v.name+' ('+face(high)+')';
+ if(v.name==='Two pair'||v.name==='Full house')return v.name+' ('+face(high)+' / '+face(next)+')';
+ if(['High card','Flush','Straight','Straight flush'].includes(v.name))return v.name+' ('+face(high)+' high)';
+ return v.name;
+}
 function showPoker(s,r){
  const a=best(r.hand,r.board,r.mode),b=best(r.bot,r.board,r.mode),h=cmp(a.score,b.score);
- let part=(h+1)/2,desc=a.name+' vs '+b.name+' · '+(h>0?'You win':h<0?'House wins':'Tie');
+ let part=(h+1)/2,desc=showdownName(a)+' vs '+showdownName(b)+' · '+(h>0?'You win':h<0?'House wins':'Tie');
  if(r.mode==='omaha8'||r.mode==='stud8'){const l=best(r.hand,r.board,r.mode,true),k=best(r.bot,r.board,r.mode,true);
  if(l||k){const lc=l&&k?cmp(l.score,k.score):l?1:-1;part=(part+(lc+1)/2)/2;desc+=' high · '+(lc>0?'You win':lc<0?'House wins':'Tie')+' low';}else desc+=' high · No qualifying low';}
  r.reveal=true;return done(s,r,r.pot*part,desc);
@@ -118,7 +141,14 @@ function advance(s,r){
  r.board.push(...Array.from({length:r.street===0?3:1},()=>r.deck.pop()));}
  r.street++;r.note=streetName(r)+' · Your action.';return r;
 }
+export function upgradeRound(r){
+ if(r?.mode&&r.phase!=='done'&&!r.accountedBets){
+  r.pot=2*r.spent+(r.toCall||0);
+  r.accountedBets=true;
+ }
+}
 export function act(s,r,action,arg){
+ upgradeRound(r);
  if(!r||r.phase==='done')return;
  if(action==='select'&&['hold','draw','discard'].includes(r.phase)&&Number.isInteger(arg)&&arg>=0&&arg<r.hand.length){
    if(r.selected.includes(arg))r.selected=r.selected.filter(i=>i!==arg);else r.selected=r.phase==='discard'?[arg]:[...r.selected,arg];return r;}
@@ -137,7 +167,7 @@ export function act(s,r,action,arg){
  if(action==='double'&&h.cards.length===2&&stakes(s,r,h.stake)){h.stake*=2;h.cards.push(r.deck.pop());return nextBlackjack(s,r);}
  if(action==='split'&&r.hands.length===1&&h.cards.length===2&&rank(h.cards[0])===rank(h.cards[1])&&stakes(s,r,h.stake)){
  const c=h.cards.pop();h.cards.push(r.deck.pop());r.hands.push({cards:[c,r.deck.pop()],stake:h.stake});
- if(c[0]==='A'){r.index=1;return nextBlackjack(s,r);}r.note='Playing the first split hand.';return r;}return;}
+ if(c[0]==='A'){r.index=1;return nextBlackjack(s,r);}if(bj(h.cards)===21)return nextBlackjack(s,r);r.note='Playing the first split hand.';return r;}return;}
  if(r.mode){
  if(r.phase==='discard'&&action==='discard'&&r.selected.length===1){r.hand.splice(r.selected[0],1);
  const bottom=Math.min(...r.bot.map(rank));r.bot.splice(r.bot.findIndex(c=>rank(c)===bottom),1);r.selected=[];r.phase='bet';r.note='Preflop · Your action.';return r.mode==='crazy'?advance(s,r):r;}
@@ -148,7 +178,7 @@ export function act(s,r,action,arg){
  r.pot+=2*r.wager;if(rand(100)<30*(1-confidence(r)))return done(s,r,r.pot,'House folded to your raise');
  r.pot+=r.wager;return advance(s,r);}
  if(action==='call'&&r.toCall&&stakes(s,r,r.toCall)){r.pot+=r.toCall;return advance(s,r);}
- if(action==='check'&&!r.toCall){if(s.balance>=r.wager&&rand(100)<12+confidence(r)*40){r.toCall=r.wager;r.note='House bets '+r.wager+'. Call or fold.';return r;}return advance(s,r);}
+ if(action==='check'&&!r.toCall){if(s.balance>=r.wager&&rand(100)<12+confidence(r)*40){r.pot+=r.wager;r.toCall=r.wager;r.note='House bets '+r.wager+'. Call or fold.';return r;}return advance(s,r);}
  if(action==='bet'&&!r.toCall&&stakes(s,r,r.wager)){r.pot+=r.wager;
  if(rand(100)<25*(1-confidence(r)))return done(s,r,r.pot,'House folded · You win the pot');
  r.pot+=r.wager;if(s.balance>=r.wager&&confidence(r)>.65&&rand(4)===0){r.pot+=r.wager;r.toCall=r.wager;r.cpuBet=true;r.note='House raised. Call one more stake or fold.';return r;}return advance(s,r);}
