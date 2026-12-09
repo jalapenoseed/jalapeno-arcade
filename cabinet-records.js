@@ -40,8 +40,10 @@
       toast.id = 'seed-record-toast';
       toast.setAttribute('role','status');
       toast.style.cssText = 'position:fixed;left:50%;top:max(10%,env(safe-area-inset-top));transform:translateX(-50%);z-index:99999;background:#15221ff5;color:#f8f3df;border:1px solid #e8c477;border-radius:8px;padding:9px 16px;box-shadow:0 4px 24px #0008;font:600 14px/1.35 system-ui;text-align:center;pointer-events:none;max-width:90vw;width:max-content';
-      document.body.append(toast);
+
     }
+    const surface = document.querySelector('dialog[open]') || document.body;
+    if (toast.parentNode !== surface) surface.append(toast);
     toast.textContent = title + ' · ' + (count >= target ? 'Gold stamp' : 'First stamp');
     toast.hidden = false;
     clearTimeout(toast.hideTimer);
