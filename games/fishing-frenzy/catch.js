@@ -4,8 +4,9 @@ const fishPaint={
  Catfish:['#343d41','#717269','#cfc5a7',.85],Salmon:['#335556','#889c98','#e3d2b8',.87],
  'Golden Carp':['#665334','#c2a047','#f5da8e',1.18]
 };
-function showCatch(f){
- const art=$('specimen'),g=art.getContext('2d');
+const specimenArt=$('specimen');
+function paintFish(f){
+ const g=specimenArt.getContext('2d');
  g.clearRect(0,0,640,280);g.save();g.translate(320,138);
  if(f.name==='Ancient Boot'){
  g.fillStyle='#71543c';g.beginPath();g.moveTo(-75,-74);g.lineTo(8,-68);g.lineTo(15,0);g.quadraticCurveTo(137,8,116,48);g.lineTo(-86,49);g.closePath();g.fill();
@@ -28,7 +29,12 @@ function showCatch(f){
  for(const [r,c] of [[10,'#ccb877'],[6,'#14272a'],[2,'#fff']]){g.fillStyle=c;g.beginPath();g.arc(149,-16,r,0,Math.PI*2);g.fill()}
  if(f.name==='Catfish'){for(let i=0;i<3;i++){g.beginPath();g.moveTo(178,6);g.quadraticCurveTo(210,9+i*6,226,35+i*8);g.stroke()}}
  }
- g.restore();$('species').textContent=f.name;$('weight').textContent=f.weight.toFixed(2)+' kg';$('catch-details').textContent=names[state.selectedSpot]+'  /  '+equipped('lures').name+'  /  '+money(f.value);
+ g.restore();
+}
+function showCatch(f){
+ paintFish(f);
+ $('species').textContent=f.name;$('weight').textContent=f.weight.toFixed(2)+' kg';$('catch-details').textContent=names[state.selectedSpot]+'  /  '+equipped('lures').name+'  /  '+money(f.value);
+ $('merit').textContent=[quality===2?'Bullseye':quality?'School cast':'',cleanHook?'Quick set':'',f.rare?'Rare catch':'',state.leaderboard[0]?.id===f.id?'Best weight':''].filter(Boolean).join('  ·  ');
  $('landing').showModal();navigator.vibrate?.([25,40,45])
 }
 $('cast-again').onclick=()=>$('landing').close();

@@ -68,7 +68,7 @@ const $=id=>document.getElementById(id);
   function clamp(v,a,b){ return Math.max(a,Math.min(b,v)); }
 
   function save(){
-    localStorage.setItem("fishingFrenzyDeluxeState", JSON.stringify({state, equipment}));
+    try{ localStorage.setItem("fishingFrenzyDeluxeState", JSON.stringify({state, equipment})); }catch{ log('Storage full or disabled. This trip will not save.') }
   }
   function load(){
     try{
@@ -80,9 +80,9 @@ const $=id=>document.getElementById(id);
     }catch{ state = defaultState(); }
   }
 
-  function chooseFish(){
+  function chooseFish(accuracy=0){
     const spot=spots[state.selectedSpot], lure=equipped("lures"), season=seasons[state.season];
-    const rareChance = spot.rare + lure.rare + season.rare + state.level*.002;
+    const rareChance = spot.rare + accuracy*.024 + lure.rare + season.rare + state.level*.002;
     let pool = fishTypes.filter(f => spot.bias.includes(f.name));
     const nearBank=aim<.31 || aim>.69;
     const targetDepth=castRange*(nearBank?3:7);
@@ -91,7 +91,7 @@ const $=id=>document.getElementById(id);
     if(Math.random()<rareChance) pool = fishTypes.filter(f=>f.rare);
     if(!pool.length) pool = fishTypes;
     let f = {...pool[Math.floor(Math.random()*pool.length)]};
-    f.weightKg = +(rand(f.weight[0], f.weight[1]) * (1 + state.level*.035)).toFixed(2);
+    f.weightKg = +(rand(f.weight[0]+accuracy*.24*(f.weight[1]-f.weight[0]), f.weight[1]) * (1 + state.level*.035)).toFixed(2);
     f.value = Math.max(1, Math.round(f.base * f.weightKg * (f.rare?1.7:1)));
     f.currentFight = f.fight;
     f.id = Date.now()+Math.random();
@@ -186,4 +186,3 @@ const $=id=>document.getElementById(id);
             </div>`).join("")}
         </div>`).join("")}`;
   }
-
