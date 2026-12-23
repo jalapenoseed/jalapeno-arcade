@@ -1,6 +1,7 @@
 /* Cabinet challenges are earned by gameplay and shared with the arcade on this origin. */
 (() => {
   const definitions = {
+    'pepper-pinball': ['Secret sauce', 'Knock an ingredient into the pot.', 4],
     'fishing-frenzy': ['Creel keeper', 'Land a fish and bring it to the creel.', 3],
     'klaus': ['Signed and sealed', 'Deliver a letter to a marked window.', 5],
     'lucky-seven-open': ['Bank shot', 'Sink the coin on the arcade practice green.', 3],

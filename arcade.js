@@ -1,5 +1,6 @@
 'use strict';
 const games = [
+ ["pepper-pinball","Pepper Pinball","solo","Two-table 3D pinball","Cook a hot sauce with two flippers, then fall down the hatch and keep playing inside the stomach that ate it."],
  ["lucky-seven-open","The Lucky Seven Open","solo","Coin golf & course builder","Flick through the seven-hole Night Tour, pass the phone for a match, or build a hole for the public course board."],
  ["klaus","Klaus: The Midnight Post","solo","Snowy delivery platformer","Race through Smeerensburg, jump between delivery stops and finish your postal route."],
  ["fishing-frenzy", "Fishing Frenzy Deluxe", "solo", "Freshwater fishing", "Aim for rising fish, load the rod and play each run with adjustable drag."],
