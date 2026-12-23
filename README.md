@@ -1,6 +1,6 @@
 # Jalapeño Seed Arcade
 
-Fifteen browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
+Seventeen browser games from Jalapeño Seed Productions. Pick a cabinet to play solo, meet another player in a shared world, or hand the controls to a friend.
 
 **[Enter the arcade](https://jalapenoseed.github.io/jalapeno-arcade/)**
 
@@ -8,6 +8,8 @@ Fifteen browser games from Jalapeño Seed Productions. Pick a cabinet to play so
 
 | Play | What you do | Mode |
 |---|---|---|
+| [Pepper Pinball](https://jalapenoseed.github.io/jalapeno-arcade/games/pepper-pinball/) | Cook a hot sauce with two flippers, then fall down the hatch and keep playing inside the stomach that ate it. | Solo |
+| [The Lucky Seven Open](https://jalapenoseed.github.io/jalapeno-arcade/games/lucky-seven-open/) | Flick through the seven-hole Night Tour, pass the phone for a match, or build a hole for the public course board. | Solo |
 | [Klaus: The Midnight Post](https://jalapenoseed.github.io/jalapeno-arcade/games/klaus/) | Run snowy delivery routes. | Solo |
 | [Fishing Frenzy Deluxe](https://jalapenoseed.github.io/jalapeno-arcade/games/fishing-frenzy/) | Aim for rising fish, load the rod and play each run with adjustable drag. | Solo |
 | [Noir Palace Casino](https://jalapenoseed.github.io/jalapeno-arcade/games/noir-palace-casino/) | Take a seat at blackjack, poker or roulette, or visit the dice and slot machines. | Solo |
