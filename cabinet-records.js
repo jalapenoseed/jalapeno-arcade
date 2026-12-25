@@ -10,7 +10,7 @@
     'beamwright': ['First light', 'Light every receiver and finish a bench.', 3],
     'yolk-flip': ['Sunny side', 'Land an intact turnover in Flip School.', 3],
     'murchison-hill': ['Bottom of the hill', 'Finish a timed downhill split.', 3],
-    'blackbull': ['Both horns', 'Cinch a clean catch on the practice dummy.', 3],
+    'brangus-ropin': ['Two wraps and a hooey', 'Rope a calf and tie it for a legal time.', 3],
     'goldwing': ['Home with honey', 'Carry pollen back to the hive.', 4],
     'penny-pusher': ['Into the tray', 'Push a piece off the shelf into the payout tray.', 5],
     'boso86': ['Street style', 'Land and bank a scoring combo.', 3],

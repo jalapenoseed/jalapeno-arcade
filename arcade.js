@@ -8,7 +8,7 @@ const games = [
  ["beamwright", "Beamwright", "solo", "Optics puzzle", "Turn mirrors and split beams through prisms to light every photocell."],
  ["yolk-flip", "Yolk Flip", "solo", "Short-order cooking", "Land a clean egg flip in Flip School, then clock in for a four-skillet diner shift."],
  ['murchison-hill','Murchison Hill','solo','Neighborhood downhill','Ride cardboard with friends, throw paper airplanes, or walk down for pickup soccer and closest-to-the-pin golf.'],
- ['blackbull','Blackbull Roping Club','solo','First-person roping','Ride out, rope the calf, dismount and tie for the fastest time. Warm up on Grandpa’s dummy or enter the breakaway.'],
+ ['brangus-ropin','Brangus Ropin','solo','First-person calf roping','Rope, flank and tie three calves to save Grandpa’s pen from the railroad. Or go rope Abraham Lincoln.'],
  ['terra-cognita','Terra Cognita: World Mastery','solo','Passport adventure','Tap a country, play three clues and earn its passport stamp. Explore 264 places and learn travel phrases in eight languages.'],
  ['goldwing','Goldwing: Pollen Run','solo','Touch flight arcade','Pollinate wildflowers, free workers from silk and found three spring colonies.'],
  ['penny-pusher','Penny Pusher Wars','solo','Seven daily cabinets','Feed quarters through steel pegs, push prizes into the tray, or open Classic duels.'],
