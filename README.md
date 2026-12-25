@@ -16,7 +16,7 @@ Seventeen browser games from Jalapeño Seed Productions. Pick a cabinet to play 
 | [Beamwright](https://jalapenoseed.github.io/jalapeno-arcade/games/beamwright/) | Turn mirrors and split beams through prisms to light every photocell. | Solo |
 | [Yolk Flip](https://jalapenoseed.github.io/jalapeno-arcade/games/yolk-flip/) | Land a clean egg flip in Flip School, then clock in for a four-skillet diner shift. | Solo |
 | [Murchison Hill](https://jalapenoseed.github.io/jalapeno-arcade/games/murchison-hill/) | Ride the hill, throw paper airplanes, or join pickup soccer and chipping practice on foot. | Solo with CPU friends |
-| [Blackbull Roping Club](https://jalapenoseed.github.io/jalapeno-arcade/games/blackbull/) | Ride a timed tie-down, compete for the local arena record, or practice on the roping dummy. | Solo |
+| [Brangus Ropin](https://jalapenoseed.github.io/jalapeno-arcade/games/brangus-ropin/) | Rope, flank and tie three calves at a sunset rodeo to keep the ranch from the railroad, or go rope Abraham Lincoln. | Solo |
 | [BŌSŌ ’86](https://jalapenoseed.github.io/jalapeno-arcade/#boso86) | Drift and brawl on stacked-sprite motorcycles. | Shared cabinet |
 | [Terra Cognita](https://jalapenoseed.github.io/jalapeno-arcade/games/terra-cognita/) | Fly into a country and earn a passport stamp. | Solo |
 | [Drifter’s Quest 2.5D](https://jalapenoseed.github.io/jalapeno-arcade/#drifters-quest) | Build a character and explore a shared fantasy world. | Online RPG |
